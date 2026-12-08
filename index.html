@@ -27,6 +27,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="ahp"/></marker></defs></svg>
 
 <style>
 .top{background:var(--gband);color:var(--lime);padding:22px 0 26px}
@@ -149,6 +150,25 @@ nav.bot a.on{opacity:1;color:#fff}
 nav.bot a.on svg{stroke:#e6f5c8}
 @media(min-width:900px){nav.bot{position:sticky;top:0;bottom:auto;grid-template-columns:repeat(5,auto);justify-content:center;gap:24px}body{padding-bottom:0}nav.bot a{flex-direction:row;font-size:15px;min-height:52px}}
 </style>
+<style>
+.fg{margin:6px 0 14px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;overflow-x:auto}
+.fg svg{display:block;width:100%;height:auto;max-height:300px;min-width:280px}
+.fg text{font:13px Inter,sans-serif;fill:var(--ink)}
+.bx{fill:var(--card);stroke:var(--acc);stroke-width:1.6}.sm{fill:var(--card);stroke:var(--ink);stroke-width:1.5}
+.ln{fill:none;stroke:var(--ink);stroke-width:1.5}.dt,.ahp{fill:var(--ink)}
+.fg text.sg{font-weight:700;font-size:15px}.fg text.cap{font-weight:600;fill:var(--mut);font-size:12px}
+.gr{stroke:var(--line);stroke-width:1}.ax{stroke:var(--mut);stroke-width:1.3}
+.fg text.tk{font-size:11px;fill:var(--mut)}.fg text.al{font-size:12px;font-weight:600;fill:var(--mut)}
+.cv{fill:none;stroke-width:2.3;stroke-linejoin:round}
+:root{--c1:light-dark(#0a7a5a,#7fdcae);--c2:light-dark(#d9442c,#ff8a75);--c3:light-dark(#2f63c9,#8ab4ff);--c4:light-dark(#a86a00,#f2c060)}
+.cv.c1{stroke:var(--c1)}.cv.c2{stroke:var(--c2)}.cv.c3{stroke:var(--c3)}.cv.c4{stroke:var(--c4)}
+.fg text.c1{fill:var(--c1);font-weight:700}.fg text.c2{fill:var(--c2);font-weight:700}.fg text.c3{fill:var(--c3);font-weight:700}.fg text.c4{fill:var(--c4);font-weight:700}
+.dsh{fill:none;stroke:var(--mut);stroke-width:1.3;stroke-dasharray:4 4}.lhp{fill:var(--okb)}.px{stroke:var(--bad);stroke-width:2.6;fill:none}
+.rt,.mx{border-collapse:collapse;margin:4px auto;font-size:17px;font-variant-numeric:tabular-nums}
+.rt th{padding:6px 14px 6px 6px;border-right:2px solid var(--ink);font-weight:600;color:var(--mut)}.rt td{padding:6px 16px;text-align:right}
+.rt tr td:nth-child(2){font-weight:700}
+.mx{border-left:2px solid var(--ink);border-right:2px solid var(--ink)}.mx td{padding:5px 14px;text-align:center}
+</style>
 <nav class="bot" aria-label="Navigare">
  <a href="#acasa" data-v="acasa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Acasă</a>
  <a href="#fise" data-v="fise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>Fișe</a>
@@ -160,6 +180,64 @@ nav.bot a.on svg{stroke:#e6f5c8}
 <script>
 {
 const TN={3:'Laplace',4:'Scheme bloc',5:'Răspuns în timp',6:'Stabilitate'};
+const sv=(w,h,b,l)=>`<svg viewBox="0 0 ${w} ${h}"${w>=400?` style="min-width:${Math.round(w*0.95)}px"`:''} role="img" aria-label="${l||'Figură'}">${b}</svg>`;
+const bx=(x,y,w,t,h=34)=>`<rect class="bx" x="${x-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="5"/><text x="${x}" y="${y+5}" text-anchor="middle">${t}</text>`;
+const sm=(x,y)=>`<circle class="sm" cx="${x}" cy="${y}" r="10"/>`;
+const pth=p=>'M'+p.map(q=>q.join(' ')).join(' L');
+const ar=p=>`<path class="ln" marker-end="url(#ah)" d="${pth(p)}"/>`;
+const ln=p=>`<path class="ln" d="${pth(p)}"/>`;
+const dt=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.2" class="dt"/>`;
+const tx=(x,y,t,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+const FG=s=>`<div class="fg">${s}</div>`+(s.includes('min-width')?'<p class="mut" style="font-size:13px;margin:-8px 0 12px">Schema e lată: glisează lateral ca s-o vezi toată.</p>':'');
+const D={};
+D.serie=sv(360,64,tx(4,24,'U(s)')+ar([[4,36],[48,36]])+bx(84,36,68,'G₁(s)')+ar([[118,36],[148,36]])+bx(184,36,68,'G₂(s)')+ar([[218,36],[248,36]])+bx(284,36,68,'G₃(s)')+ar([[318,36],[356,36]])+tx(356,24,'Y(s)','end'),'Trei blocuri în serie');
+const par=(a,b,sa,sb)=>sv(360,140,tx(4,62,'U(s)')+ln([[4,70],[60,70]])+dt(60,70)+ar([[60,70],[60,35],[116,35]])+bx(154,35,76,a)+ar([[60,70],[60,105],[116,105]])+bx(154,105,76,b)+ar([[192,35],[260,35],[260,60]])+ar([[192,105],[260,105],[260,80]])+sm(260,70)+tx(268,52,sa,'start','sg')+tx(268,98,sb,'start','sg')+ar([[270,70],[354,70]])+tx(354,60,'Y(s)','end'),'Două blocuri în paralel');
+const fb=(G,H,sg,w=84)=>sv(360,124,tx(4,30,'U(s)')+ar([[4,40],[70,40]])+sm(80,40)+tx(58,32,'+','start','sg')+ar([[90,40],[180-w/2,40]])+bx(180,40,w,G)+ar([[180+w/2,40],[354,40]])+dt(300,40)+tx(354,30,'Y(s)','end')+(H?ar([[300,40],[300,100],[180+w/2,100]])+bx(180,100,w,H)+ar([[180-w/2,100],[80,100],[80,50]]):ar([[300,40],[300,100],[80,100],[80,50]]))+tx(88,74,sg,'start','sg'),'Conexiune cu reacție');
+D.fbSerie=sv(360,124,tx(4,30,'U(s)')+ar([[4,40],[60,40]])+sm(70,40)+tx(48,32,'+','start','sg')+ar([[80,40],[112,40]])+bx(140,40,56,'1/s')+ar([[168,40],[198,40]])+bx(240,40,84,'2/(s+2)')+ar([[282,40],[354,40]])+dt(312,40)+tx(354,30,'Y(s)','end')+ar([[312,40],[312,100],[70,100],[70,50]])+tx(78,74,'−','start','sg'),'Două blocuri în serie cu reacție unitară');
+D.doua=sv(400,164,tx(2,30,'U(s)')+ar([[2,40],[40,40]])+sm(50,40)+ar([[60,40],[90,40]])+sm(100,40)+ar([[110,40],[136,40]])+bx(170,40,68,'G₁(s)')+ar([[204,40],[246,40]])+bx(280,40,68,'G₂(s)')+ar([[314,40],[396,40]])+tx(396,30,'Y(s)','end')+dt(225,40)+ar([[225,40],[225,95],[204,95]])+bx(170,95,68,'H₁(s)')+ar([[136,95],[100,95],[100,50]])+dt(350,40)+ar([[350,40],[350,142],[314,142]])+bx(280,142,68,'H₂(s)')+ar([[246,142],[50,142],[50,50]])+tx(108,72,'−','start','sg')+tx(58,72,'−','start','sg'),'Schemă cu două bucle de reacție');
+D.fig420=sv(420,164,tx(2,40,'U(s)')+ar([[2,50],[30,50]])+sm(40,50)+ln([[50,50],[70,50]])+dt(70,50)+ar([[70,50],[70,22],[94,22]])+bx(130,22,72,'1/(s+3)')+ar([[70,50],[70,82],[94,82]])+bx(130,82,72,'3/(s+1)')+ar([[166,22],[200,22],[200,40]])+ar([[166,82],[200,82],[200,60]])+sm(200,50)+tx(206,34,'+','start','sg')+tx(206,74,'+','start','sg')+ar([[210,50],[234,50]])+bx(258,50,48,'1/s')+ar([[282,50],[302,50]])+bx(342,50,78,'2/(s+2)')+ar([[381,50],[418,50]])+dt(400,50)+tx(418,40,'Y(s)','end')+ar([[400,50],[400,140],[40,140],[40,60]])+tx(48,84,'−','start','sg'),'Schema din figura 4.20');
+D.motor=sv(440,156,tx(2,30,'U(s)')+ar([[2,40],[30,40]])+sm(40,40)+ar([[50,40],[66,40]])+bx(102,40,72,'1/(Ls+R)')+ar([[138,40],[160,40]])+bx(180,40,38,'k₂')+ar([[199,40],[230,40]])+sm(240,40)+tx(246,14,'M(s)')+ar([[240,6],[240,30]])+tx(228,24,'−','end','sg')+ar([[250,40],[275,40]])+sm(285,40)+ar([[295,40],[316,40]])+bx(340,40,48,'?')+ar([[364,40],[436,40]])+tx(436,30,'Ω(s)','end')+dt(385,40)+ar([[385,40],[385,86],[358,86]])+bx(340,86,36,'k₃')+ar([[322,86],[285,86],[285,50]])+tx(292,70,'−','start','sg')+dt(410,40)+ar([[410,40],[410,138],[236,138]])+bx(216,138,40,'k₁')+ar([[196,138],[40,138],[40,50]])+tx(48,72,'−','start','sg'),'Schema bloc a motorului de curent continuu');
+const two=(a,b)=>tx(4,14,'Inițial','start','cap')+a+`<line class="gr" x1="0" x2="360" y1="104" y2="104"/>`+tx(4,124,'Echivalent','start','cap')+b;
+D.rSumOut=sv(360,214,two(tx(4,32,'U₁')+ar([[4,40],[50,40]])+sm(60,40)+ar([[60,84],[60,50]])+tx(68,86,'U₂')+ar([[70,40],[124,40]])+bx(160,40,70,'G(s)')+ar([[195,40],[300,40]])+tx(300,30,'Y','end'),tx(4,142,'U₁')+ar([[4,150],[94,150]])+bx(130,150,70,'G(s)')+ar([[165,150],[230,150]])+sm(240,150)+ar([[250,150],[300,150]])+tx(300,140,'Y','end')+ar([[150,194],[214,194]])+tx(144,199,'U₂','end')+bx(240,194,50,'?',28)+ar([[240,180],[240,160]])),'Mutarea unui sumator de la intrarea la ieșirea blocului');
+D.rSumIn=sv(360,214,two(tx(4,32,'U₁')+ar([[4,40],[94,40]])+bx(130,40,70,'G(s)')+ar([[165,40],[230,40]])+sm(240,40)+ar([[240,84],[240,50]])+tx(248,86,'U₂')+ar([[250,40],[300,40]])+tx(300,30,'Y','end'),tx(4,142,'U₁')+ar([[4,150],[50,150]])+sm(60,150)+ar([[70,150],[124,150]])+bx(160,150,70,'G(s)')+ar([[195,150],[300,150]])+tx(300,140,'Y','end')+ar([[130,194],[86,194]])+tx(136,199,'U₂')+bx(60,194,50,'?',28)+ar([[60,180],[60,160]])),'Mutarea unui sumator de la ieșirea la intrarea blocului');
+D.rBrOut=sv(360,214,two(tx(4,32,'U')+ar([[4,40],[124,40]])+dt(50,40)+bx(160,40,70,'G(s)')+ar([[195,40],[300,40]])+tx(300,30,'Y','end')+ar([[50,40],[50,84],[300,84]])+tx(300,78,'U','end'),tx(4,142,'U')+ar([[4,150],[124,150]])+bx(160,150,70,'G(s)')+ar([[195,150],[300,150]])+tx(300,140,'Y','end')+dt(240,150)+ar([[240,150],[240,194],[256,194]])+bx(281,194,50,'?',28)+ar([[306,194],[346,194]])+tx(352,199,'U','start')),'Mutarea unui punct de ramificație de la intrarea la ieșirea blocului');
+D.rBrIn=sv(360,214,two(tx(4,32,'U')+ar([[4,40],[124,40]])+bx(160,40,70,'G(s)')+ar([[195,40],[300,40]])+tx(300,30,'Y','end')+dt(250,40)+ar([[250,40],[250,84],[300,84]])+tx(300,78,'Y','end'),tx(4,142,'U')+ar([[4,150],[124,150]])+dt(50,150)+bx(160,150,70,'G(s)')+ar([[195,150],[300,150]])+tx(300,140,'Y','end')+ar([[50,150],[50,194],[86,194]])+bx(111,194,50,'?',28)+ar([[136,194],[300,194]])+tx(300,188,'Y','end')),'Mutarea unui punct de ramificație de la ieșirea la intrarea blocului');
+D.rlc=sv(330,132,`<circle class="sm" cx="16" cy="36" r="4"/><circle class="sm" cx="16" cy="112" r="4"/>`+tx(8,24,'u(t)')+ln([[20,36],[60,36]])+`<rect class="bx" x="60" y="28" width="50" height="16" rx="2"/>`+tx(85,20,'R','middle')+ln([[110,36],[136,36]])+`<path class="ln" d="M136 36 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0 a8 8 0 0 1 16 0"/>`+tx(168,20,'L','middle')+ln([[200,36],[310,36]])+dt(250,36)+`<circle class="sm" cx="314" cy="36" r="4"/>`+tx(322,24,'y(t)','end')+ln([[250,36],[250,66]])+ln([[234,66],[266,66]])+ln([[234,76],[266,76]])+tx(274,76,'C')+ln([[250,76],[250,112]])+ln([[20,112],[310,112]])+`<circle class="sm" cx="314" cy="112" r="4"/>`,'Circuit RLC serie cu ieșirea pe condensator');
+function plot(cs,o){const W=340,H=200,L=38,R=10,T=10,B=28,pw=W-L-R,ph=H-T-B,X=t=>L+pw*t/o.T,Y=v=>T+ph*(o.y1-v)/(o.y1-o.y0);let g='';
+ (o.xt||[]).forEach(t=>g+=`<line class="gr" x1="${X(t)}" x2="${X(t)}" y1="${T}" y2="${T+ph}"/>`+tx(X(t),H-10,String(t).replace('.',','),'middle','tk'));
+ (o.yt||[]).forEach(v=>g+=`<line class="gr" x1="${L}" x2="${L+pw}" y1="${Y(v)}" y2="${Y(v)}"/>`+tx(L-5,Y(v)+4,String(v).replace('.',','),'end','tk'));
+ const y0=Y(Math.min(o.y1,Math.max(o.y0,0)));g+=`<line class="ax" x1="${L}" x2="${L+pw}" y1="${y0}" y2="${y0}"/><line class="ax" x1="${L}" x2="${L}" y1="${T}" y2="${T+ph}"/>`;
+ (o.ex||[]).forEach(e=>g+=e(X,Y));
+ cs.forEach(c=>{let d='';for(let i=0;i<=300;i++){const t=o.T*i/300;let v=c.f(t);v=Math.max(o.y0,Math.min(o.y1,v));d+=(i?'L':'M')+X(t).toFixed(1)+' '+Y(v).toFixed(1)}g+=`<path d="${d}" class="cv ${c.c||'c1'}"/>`});
+ (o.lg||[]).forEach((l,i)=>g+=`<line class="cv ${l[1]}" x1="${L+pw-70}" x2="${L+pw-48}" y1="${T+12+i*17}" y2="${T+12+i*17}"/>`+tx(L+pw-42,T+17+i*17,l[0],'start','cl '+l[1]));
+ g+=tx(L+5,T+13,o.yl||'','start','al')+tx(L+pw-3,y0-6,o.xl||'t [s]','end','al');return sv(W,H,g,o.lab||'Grafic')}
+const st2=(z,w=1,k=1)=>t=>{if(z<1){const wd=w*Math.sqrt(1-z*z);return k*(1-Math.exp(-z*w*t)*(Math.cos(wd*t)+z/Math.sqrt(1-z*z)*Math.sin(wd*t)))}if(z===1)return k*(1-Math.exp(-w*t)*(1+w*t));const r=w*Math.sqrt(z*z-1),p1=-z*w+r,p2=-z*w-r;return k*(1+(p2*Math.exp(p1*t)-p1*Math.exp(p2*t))/(p1-p2))};
+function pz(ps,sh){const x0=-4,x1=2,y0=-3,y1=3,X=v=>18+204*(v-x0)/(x1-x0),Y=v=>10+170*(y1-v)/(y1-y0);let g='';
+ if(sh)g+=`<rect class="lhp" x="${X(x0)}" y="${Y(y1)}" width="${X(0)-X(x0)}" height="${Y(y0)-Y(y1)}"/>`+tx(X(-2),Y(2.4),'Re s < 0','middle','al');
+ for(let i=x0;i<=x1;i++)if(i){g+=`<line class="gr" x1="${X(i)}" x2="${X(i)}" y1="${Y(y1)}" y2="${Y(y0)}"/>`+tx(X(i),Y(0)+15,i,'middle','tk')}
+ for(let j=y0;j<=y1;j++)if(j){g+=`<line class="gr" x1="${X(x0)}" x2="${X(x1)}" y1="${Y(j)}" y2="${Y(j)}"/>`+tx(X(0)+9,Y(j)+4,j+'j','start','tk')}
+ g+=`<line class="ax" x1="${X(x0)}" x2="${X(x1)}" y1="${Y(0)}" y2="${Y(0)}"/><line class="ax" x1="${X(0)}" x2="${X(0)}" y1="${Y(y1)}" y2="${Y(y0)}"/>`+tx(X(x1)-2,Y(0)-6,'Re','end','al')+tx(X(0)-6,Y(y1)+12,'Im','end','al');
+ ps.forEach(([a,b])=>g+=`<path class="px" d="M${X(a)-6} ${Y(b)-6} l12 12 M${X(a)+6} ${Y(b)-6} l-12 12"/>`);return sv(240,200,g,'Planul complex cu polii sistemului')}
+const tb=(rows,cls='rt')=>`<table class="${cls}">${rows.map(r=>`<tr>${r.map((c,i)=>i===0&&cls==='rt'?`<th>${c}</th>`:`<td>${c}</td>`).join('')}</tr>`).join('')}</table>`;
+const PL={};
+PL.ut2=plot([{f:t=>t>=2?1:0}],{T:6,y0:0,y1:1.5,xt:[0,1,2,3,4,5,6],yt:[0,0.5,1],yl:'f(t)'});
+PL.ramp=plot([{f:t=>t}],{T:4,y0:0,y1:4,xt:[0,1,2,3,4],yt:[0,1,2,3,4],yl:'f(t)'});
+PL.exp2=plot([{f:t=>Math.exp(-2*t)}],{T:3,y0:0,y1:1.2,xt:[0,0.5,1,1.5,2,2.5,3],yt:[0,0.5,1],yl:'f(t)'});
+PL.pulse=plot([{f:t=>t<1?1:0}],{T:4,y0:0,y1:1.5,xt:[0,1,2,3,4],yt:[0,0.5,1],yl:'f(t)'});
+PL.sin2=plot([{f:t=>Math.sin(2*t)}],{T:7,y0:-1.4,y1:1.4,xt:[0,1,2,3,4,5,6,7],yt:[-1,0,1],yl:'f(t)'});
+PL.rise2=plot([{f:t=>2*(1-Math.exp(-t))}],{T:6,y0:0,y1:2.5,xt:[0,1,2,3,4,5,6],yt:[0,1,2],yl:'f(t)'});
+PL.texp=plot([{f:t=>t*Math.exp(-t)}],{T:7,y0:0,y1:0.5,xt:[0,1,2,3,4,5,6,7],yt:[0,0.1,0.2,0.3,0.4],yl:'f(t)'});
+PL.dsin=plot([{f:t=>Math.exp(-t)*Math.sin(2*t)}],{T:5,y0:-0.4,y1:0.6,xt:[0,1,2,3,4,5],yt:[-0.2,0,0.2,0.4],yl:'f(t)'});
+PL.t1=plot([{f:t=>2*(1-Math.exp(-t/2))}],{T:12,y0:0,y1:2.4,xt:[0,2,4,6,8,10,12],yt:[0,0.5,1,1.5,2],yl:'h(t)',ex:[(X,Y)=>`<path class="dsh" d="M${X(0)} ${Y(1.264)} H${X(2)} V${Y(0)}"/>`]});
+PL.t1g=plot([{f:t=>2*Math.exp(-2*t)}],{T:3,y0:0,y1:2.4,xt:[0,0.5,1,1.5,2,2.5,3],yt:[0,0.5,1,1.5,2],yl:'g(t)'});
+PL.zfam=plot([{f:st2(0.707),c:'c1'},{f:st2(0.1),c:'c2'},{f:st2(1.5),c:'c3'},{f:st2(0.4),c:'c4'}],{T:14,y0:0,y1:2,xt:[0,2,4,6,8,10,12,14],yt:[0,0.5,1,1.5,2],yl:'h(t)',lg:[['A','c1'],['B','c2'],['C','c3'],['D','c4']]});
+PL.zfamF=plot([{f:st2(0.707),c:'c1'},{f:st2(0.1),c:'c2'},{f:st2(1.5),c:'c3'},{f:st2(0.4),c:'c4'}],{T:14,y0:0,y1:2,xt:[0,2,4,6,8,10,12,14],yt:[0,0.5,1,1.5,2],yl:'h(t)',lg:[['ζ=0,1','c2'],['ζ=0,4','c4'],['ζ=0,707','c1'],['ζ=1,5','c3']]});
+PL.z05=plot([{f:st2(0.5)}],{T:12,y0:0,y1:1.4,xt:[0,2,4,6,8,10,12],yt:[0,0.5,1,1.16],yl:'h(t)'});
+PL.z0=plot([{f:st2(0)}],{T:14,y0:0,y1:2.3,xt:[0,2,4,6,8,10,12,14],yt:[0,1,2],yl:'h(t)'});
+PL.unst=plot([{f:t=>(Math.exp(t)-Math.exp(-3*t))/4}],{T:4,y0:0,y1:12,xt:[0,1,2,3,4],yt:[0,4,8,12],yl:'g(t)'});
+PL.half=plot([{f:t=>0.5*(1-Math.exp(-2*t))}],{T:3,y0:0,y1:0.6,xt:[0,0.5,1,1.5,2,2.5,3],yt:[0,0.1,0.2,0.3,0.4,0.5],yl:'h(t)'});
+PL.osc=plot([{f:t=>Math.cos(2*t)+3*Math.sin(2*t)}],{T:8,y0:-3.6,y1:3.6,xt:[0,2,4,6,8],yt:[-3,0,3],yl:'g(t)'});
+PL.k2=plot([{f:st2(0.3,1,2)}],{T:16,y0:0,y1:3.2,xt:[0,4,8,12,16],yt:[0,1,2,3],yl:'h(t)'});
 const Q=[
 // ---------- TEMA 3 ----------
 {t:3,q:"Transformata Laplace a treptei unitare u(t) este:",o:["1/s","s","1","1/s²"],a:[0],e:"L{u(t)} = ∫₀^∞ e^(−st)dt = 1/s. «1» este transformata impulsului Dirac δ(t), iar 1/s² este a rampei t."},
@@ -197,6 +275,14 @@ const Q=[
 {t:3,q:"Variabila complexă s din transformata Laplace este:",o:["s = σ + jω","s = jω","s = σ","s = ω + jσ"],a:[0],e:"s = σ + jω. Pentru σ = 0 (s = jω) se obține răspunsul în frecvență (Fourier)."},
 {t:3,q:"L{e^(−at)·cos βt} este:",o:["(s+a)/((s+a)² + β²)","β/((s+a)² + β²)","s/((s+a)² + β²)","(s−a)/((s−a)² + β²)"],a:[0],e:"cos βt → s/(s²+β²). Deplasarea s → s+a se aplică peste tot, inclusiv la numărător."},
 {t:3,q:"Transformata lui f(t) = 1 − e^(−αt) este:",o:["α/(s(s+α))","1/(s(s+α))","α/(s+α)","1/s − 1/(s−α)"],a:[0],e:"1/s − 1/(s+α) = α/(s(s+α)). În tabelul din laborator e tipărit 1 − e^(αt), greșit: corect e cu minus în exponent."},
+{t:3,f:FG(PL.ut2),q:"Semnalul din figură are transformata Laplace:",o:["e^(−2s)/s","e^(−2s)/s²","1/(s−2)","2/s"],a:[0],e:"E o treaptă unitară întârziată cu 2 s: u(t−2). Treapta dă 1/s, iar întârzierea înmulțește cu e^(−2s). e^(−2s)/s² ar fi o rampă întârziată, 1/(s−2) e transformata lui e^(2t)."},
+{t:3,f:FG(PL.ramp),q:"Semnalul din figură (o dreaptă cu panta 1 care pornește din origine) are transformata:",o:["1/s²","1/s","2/s³","s²"],a:[0],e:"E rampa f(t) = t, cu transformata 1/s². 1/s e treapta, iar 2/s³ e transformata lui t²."},
+{t:3,f:FG(PL.exp2),q:"Semnalul din figură pornește din 1 și ajunge la ≈ 0,37 la t = 0,5 s. Transformata lui este:",o:["1/(s+2)","1/(s−2)","2/(s+2)","1/(2s+1)"],a:[0],e:"Scăderea la 37% (e^(−1)) după 0,5 s înseamnă constanta de timp 0,5 s, deci f(t) = e^(−2t), cu transformata 1/(s+2). 1/(2s+1) ar avea constanta de timp 2 s. 2/(s+2) ar porni din 2."},
+{t:3,f:FG(PL.pulse),q:"Impulsul dreptunghiular din figură (amplitudine 1, durată 1 s) are transformata:",o:["(1 − e^(−s))/s","(1 + e^(−s))/s","e^(−s)/s","1/s − 1/(s−1)"],a:[0],e:"Impulsul se scrie u(t) − u(t−1), deci transformata e 1/s − e^(−s)/s = (1 − e^(−s))/s. Trucul: orice „bucată” de semnal se scrie ca diferență de trepte întârziate."},
+{t:3,f:FG(PL.sin2),q:"Semnalul din figură are perioada π ≈ 3,14 s și amplitudinea 1. Transformata lui este:",o:["2/(s²+4)","s/(s²+4)","4/(s²+4)","2/(s²+2)"],a:[0],e:"Perioada π înseamnă ω = 2π/π = 2, iar semnalul pornește din 0, deci e sin 2t, cu transformata 2/(s²+4). s/(s²+4) ar fi cos 2t, care pornește din 1."},
+{t:3,f:FG(PL.rise2),q:"Graficul din figură (pornește din 0 și tinde la 2) are imaginea:",o:["2/(s(s+1))","2/(s+1)","1/(s(s+2))","2/(s²+s+1)"],a:[0],e:"Curba e 2(1 − e^(−t)). Verificare cu teoremele: valoarea finală e lim s→0 de s·2/(s(s+1)) = 2 ✓, iar valoarea inițială e lim s→∞ = 0 ✓. 2/(s+1) ar porni din 2 și ar scădea."},
+{t:3,f:FG(PL.texp),q:"Curba din figură pornește din 0, urcă până la ≈ 0,37 la t = 1 și apoi scade. Ce transformată are?",o:["1/(s+1)²","1/(s+1)","1/(s²+1)","s/(s+1)²"],a:[0],e:"E t·e^(−t), cu maximul e^(−1) ≈ 0,37 la t = 1. Transformata e 1/(s+1)², adică un pol dublu. 1/(s+1) ar porni din 1, iar 1/(s²+1) ar fi sin t, care oscilează."},
+{t:3,f:FG(PL.dsin),q:"Semnalul din figură e o sinusoidă amortizată exponențial (ω = 2, amortizare e^(−t)), care pornește din 0. Transformata:",o:["2/((s+1)²+4)","(s+1)/((s+1)²+4)","2/((s−1)²+4)","2/(s²+4)"],a:[0],e:"Este e^(−t)·sin 2t, deci 2/((s+1)²+4). (s+1)/(…) ar fi varianta cu cos, care pornește din 1. (s−1) ar însemna o exponențială crescătoare."},
 // ---------- TEMA 4 ----------
 {t:4,q:"Funcția de transfer echivalentă a n blocuri în SERIE este:",o:["produsul G₁·G₂·…·Gₙ","suma G₁+G₂+…+Gₙ","G₁/(1+G₁G₂)","produsul inverselor"],a:[0],e:"Serie: ieșirea unuia e intrarea următorului, deci se înmulțesc. Suma e pentru paralel, G₁/(1±G₁G₂) pentru reacție."},
 {t:4,q:"Funcția de transfer echivalentă a blocurilor în PARALEL este:",o:["suma algebrică ±G₁ ± G₂ ± …","produsul G₁·G₂·…·Gₙ al funcțiilor","raportul G₁ / (1 + G₁G₂)","suma inverselor 1/G₁ + 1/G₂ + …"],a:[0],e:"Paralel = sumă algebrică, cu semnele din sumator. Dacă o ramură intră cu minus, se scade (ex.: G₁₁ = G₁ − G₇)."},
@@ -225,6 +311,20 @@ const Q=[
 {t:4,q:"G₁, G₂, G₃ în serie, cu reacție negativă H de la ieșire la intrare:",o:["G₁G₂G₃/(1 + G₁G₂G₃H)","G₁G₂G₃/(1 + H)","(G₁+G₂+G₃)/(1 + H)","G₁G₂G₃/(1 − G₁G₂G₃H)"],a:[0],e:"Întâi faci seria (produsul), apoi reacția. Bucla deschisă conține toate blocurile de pe buclă, inclusiv H."},
 {t:4,q:"În Exemplul 1 (Fig. 4.4), G₄ cu reacția negativă G₆ dă:",o:["G₁₃ = G₄/(1 + G₄G₆)","G₁₃ = G₄G₆","G₁₃ = G₄ − G₆","G₁₃ = G₄/(1 − G₄G₆)"],a:[0],e:"Reacție negativă clasică: G₄ pe calea directă, G₆ pe reacție."},
 {t:4,q:"Schema bloc a unui sistem reprezintă:",o:["imaginea grafică a relațiilor cauzale dintre mărimi","schema electrică a circuitului, cu toate componentele","diagrama Bode a sistemului (amplitudine și fază)","polinomul caracteristic scris sub formă grafică"],a:[0],e:"Definiția din 4.1: schema bloc arată grafic relațiile de cauzalitate dintre mărimi, prin funcții de transfer și blocuri cu transfer unidirecțional."},
+{t:4,f:FG(D.serie),q:"Funcția de transfer echivalentă a schemei din figură este:",o:["G₁·G₂·G₃","G₁ + G₂ + G₃","G₁G₂/(1 + G₃)","1/(G₁G₂G₃)"],a:[0],e:"Blocurile sunt în serie (ieșirea unuia intră în următorul), deci funcția echivalentă e produsul lor."},
+{t:4,f:FG(par('G₁(s)','G₂(s)','+','−')),q:"Funcția de transfer echivalentă a schemei din figură (atenție la semne):",o:["G₁ − G₂","G₁ + G₂","G₁·G₂","G₁/(1 + G₂)"],a:[0],e:"Paralel: suma algebrică a ramurilor, cu semnele de la sumator. G₂ intră cu minus, deci G₁ − G₂."},
+{t:4,f:FG(fb('G(s)','H(s)','−')),q:"Funcția de transfer în circuit închis Y/U pentru schema din figură:",o:["G/(1 + G·H)","G/(1 − G·H)","G·H/(1 + G·H)","G/(1 + H)"],a:[0],e:"Reacție negativă (minus la sumator): calea directă G supra 1 + bucla deschisă G·H."},
+{t:4,f:FG(fb('G(s)','H(s)','+')),q:"Funcția de transfer în circuit închis Y/U pentru schema din figură:",o:["G/(1 − G·H)","G/(1 + G·H)","G·H/(1 − G·H)","G/(1 − H)"],a:[0],e:"Semnul de la reacție e plus (reacție pozitivă), deci numitorul are minus: 1 − G·H. Semnul din numitor e întotdeauna opus semnului reacției."},
+{t:4,f:FG(fb('K/(s+1)',null,'−',96)),q:"Funcția în circuit închis pentru schema din figură (reacție unitară):",o:["K/(s + 1 + K)","K/(s + 1 − K)","K/(s + 1)","1/(s + 1 + K)"],a:[0],e:"G/(1 + G): la reacție negativă unitară, numitorul nou = numitorul + numărătorul = s + 1 + K."},
+{t:4,f:FG(D.fbSerie),q:"Funcția în circuit închis pentru schema din figură:",o:["2/(s² + 2s + 2)","2/(s² + 2s − 2)","2/(s² + 2s)","(s+2)/(s² + 2s + 2)"],a:[0],e:"Seria dă 2/(s(s+2)) = 2/(s²+2s). Reacția negativă unitară adaugă numărătorul la numitor: s² + 2s + 2. 2/(s²+2s) e funcția buclei deschise, înainte de reacție."},
+{t:4,f:FG(D.doua),q:"Funcția de transfer Y/U a schemei din figură (ambele reacții negative):",o:["G₁G₂/(1 + G₁H₁ + G₁G₂H₂)","G₁G₂/(1 + G₁H₁ + G₂H₂)","G₁G₂/(1 + G₁G₂H₁H₂)","G₁G₂/((1 + G₁H₁)(1 + G₂H₂))"],a:[0],e:"Din interior spre exterior: bucla mică dă G₁/(1+G₁H₁). În serie cu G₂: G₁G₂/(1+G₁H₁). Bucla mare: împarți la 1 + (G₁G₂/(1+G₁H₁))·H₂ și simplifici, rezultă G₁G₂/(1 + G₁H₁ + G₁G₂H₂)."},
+{t:4,f:FG(D.rSumOut),q:"Sumatorul a fost mutat de la intrarea la ieșirea blocului G. Ce bloc trebuie pus în locul semnului „?”",o:["G(s)","1/G(s)","G²(s)","1 − G(s)"],a:[0],e:"Inițial U₂ trecea prin G. Ca să rămână echivalent, după mutare U₂ trebuie să treacă tot prin G (regula 4°)."},
+{t:4,f:FG(D.rSumIn),q:"Sumatorul a fost mutat de la ieșirea la intrarea blocului G. Ce bloc trebuie pus în locul semnului „?”",o:["1/G(s)","G(s)","G²(s)","1 + G(s)"],a:[0],e:"Inițial U₂ nu trecea prin G. Acum ar trece, așa că îl compensezi cu 1/G (regula 5°)."},
+{t:4,f:FG(D.rBrOut),q:"Punctul de ramificație a fost mutat de la intrarea la ieșirea blocului G. Ce bloc trebuie pus în locul semnului „?”, ca ramura să ducă tot U?",o:["1/G(s)","G(s)","G²(s)","1 − G(s)"],a:[0],e:"Ramura pleacă acum din Y = G·U. Ca să obții iar U, înmulțești cu 1/G (regula 6°)."},
+{t:4,f:FG(D.rBrIn),q:"Punctul de ramificație a fost mutat de la ieșirea la intrarea blocului G. Ce bloc trebuie pus în locul semnului „?”, ca ramura să ducă tot Y?",o:["G(s)","1/G(s)","G²(s)","1 + G(s)"],a:[0],e:"Ramura pleacă acum din U, iar Y = G·U, deci trece prin G (regula 7°)."},
+{t:4,f:FG(fb('k/(s²+s+3)','3/(s+2)','−',118)),q:"Funcția de transfer Y/U a schemei din figură este:",o:["k(s+2)/(s³+3s²+5s+6+3k)","k/(s³+3s²+5s+6+3k)","k(s+2)/(s³+3s²+5s+6−3k)","3k/(s³+3s²+5s+6+k)"],a:[0],e:"G₁/(1+G₁G₂), apoi înmulțești sus și jos cu (s²+s+3)(s+2). Numărătorul devine k(s+2), iar numitorul (s²+s+3)(s+2) + 3k = s³ + 3s² + 5s + 6 + 3k."},
+{t:4,f:FG(D.fig420),q:"Funcția de transfer a schemei din figură (Fig. 4.20 din laborator) este:",o:["(8s+20)/(s⁴+6s³+11s²+14s+20)","(8s+20)/(s⁴+6s³+11s²+6s)","(4s+10)/(s⁴+6s³+11s²+14s+20)","(8s+20)/(s⁴+6s³+11s²+14s+40)"],a:[0],e:"Paralel: (4s+10)/(s²+4s+3). Serie cu 2/(s²+2s): (8s+20)/(s⁴+6s³+11s²+6s). Reacție unitară negativă: adaugi numărătorul la numitor, deci 6s + 8s = 14s și termenul liber 20."},
+{t:4,f:FG(D.motor),q:"În schema motorului de c.c. din figură, ce bloc se află în locul semnului „?” (ieșirea lui e viteza Ω)?",o:["1/(Js), integratorul","1/(Ls+R), circuitul rotoric","k₃, cuplul de frecare","k₁, t.c.e.m."],a:[0],e:"Din J·dω/dt = m_m − m_f − m rezultă Ω = (1/(Js))·(M_m − M_f − M). Blocul de după sumatoarele de cuplu e integratorul 1/(Js). k₃ e pe reacția mică, k₁ pe cea mare, iar 1/(Ls+R) e la intrare."},
 // ---------- TEMA 5 ----------
 {t:5,q:"Răspunsul la impuls g(t) al unui sistem G(s) este:",o:["g(t) = L⁻¹{G(s)}","g(t) = L⁻¹{G(s)/s}","g(t) = L⁻¹{s·G(s)}","g(t) = G(0)"],a:[0],e:"Pentru u = δ(t), U(s) = 1, deci Y(s) = G(s). g(t) se numește și funcție pondere. G(s)/s dă răspunsul indicial."},
 {t:5,q:"Răspunsul indicial h(t) (la treaptă unitară) este:",o:["h(t) = L⁻¹{G(s)/s}","h(t) = L⁻¹{G(s)}","h(t) = L⁻¹{s·G(s)}","h(t) = L⁻¹{G(s)/s²}"],a:[0],e:"Treapta are imaginea 1/s, deci H(s) = G(s)/s. G(s)/s² ar fi răspunsul la rampă."},
@@ -261,6 +361,17 @@ const Q=[
 {t:5,q:"Elementul de ordinul II cu ζ mic (ex. 0,1), la ω ≈ ωₙ:",o:["Aₑ/Aᵢ are un vârf (rezonanță)","Aₑ/Aᵢ e minim (antirezonanță)","Aₑ/Aᵢ = 0 (ieșirea se anulează)","Aₑ/Aᵢ = k, independent de ζ"],a:[0],e:"La ω = ωₙ, |G| = k/(2ζ). Pentru ζ = 0,1 rezultă 5k, deci ieșirea e de 5 ori mai mare. Rezonanța apare pentru ζ < 0,707."},
 {t:5,q:"Pentru t > 0, funcția pondere g(t) satisface ecuația:",o:["aₙg⁽ⁿ⁾ + … + a₁g′ + a₀g = 0","aₙg⁽ⁿ⁾ + … + a₁g′ + a₀g = 1","aₙg⁽ⁿ⁾ + … + a₁g′ + a₀g = b₀","aₙg⁽ⁿ⁾ + … + a₁g′ + a₀g = u(t)"],a:[0],e:"Relația 5.7: după impuls intrarea e zero, deci ecuația e omogenă. Răspunsul indicial satisface în schimb ecuația cu termenul b₀ (5.15)."},
 {t:5,q:"Răspunsul la o intrare oarecare u(t), dacă se cunoaște g(t), se obține prin:",o:["y(t) = ∫ g(τ)u(t−τ)dτ","y(t) = g(t)·u(t)","y(t) = g(t) + u(t)","y(t) = ∫ g(τ)dτ · ∫ u(τ)dτ"],a:[0],e:"Relația 5.2. Convoluția în timp corespunde produsului Y(s) = G(s)U(s) în Laplace."},
+{t:5,f:FG(PL.t1),q:"Răspunsul indicial din figură e al unui element de ordinul I (liniile punctate marchează 63% din valoarea finală). Funcția de transfer este:",o:["2/(2s + 1)","2/(s + 2)","1/(2s + 1)","2/(0,5s + 1)"],a:[0],e:"Valoarea finală e k = 2. 63% din 2 ≈ 1,26 se atinge la t = 2 s, deci T = 2. G = k/(Ts+1) = 2/(2s+1). Atenție: 2/(s+2) are T = 0,5 și k = 1."},
+{t:5,f:FG(PL.t1g),q:"Răspunsul la impuls din figură (ordinul I) pornește din 2 și scade la 37% după 0,5 s. Funcția de transfer este:",o:["1/(0,5s + 1)","2/(0,5s + 1)","1/(2s + 1)","0,5/(s + 2)"],a:[0],e:"g(t) = (k/T)e^(−t/T). Scăderea la 37% după 0,5 s dă T = 0,5, iar k/T = 2 dă k = 1. Deci G = 1/(0,5s + 1) = 2/(s + 2)."},
+{t:5,f:FG(PL.zfam),q:"Figura arată răspunsul indicial pentru patru valori ale lui ζ (ωₙ = 1). Care curbă are cel mai MIC factor de amortizare?",o:["B","A","C","D"],a:[0],e:"Cel mai mic ζ înseamnă vârful cel mai mare și oscilațiile care durează cel mai mult: curba B (ζ = 0,1). D are ζ = 0,4, A are ζ = 0,707, iar C are ζ = 1,5 (fără depășire)."},
+{t:5,f:FG(PL.zfam),q:"Figura arată răspunsul indicial pentru patru valori ale lui ζ. Care curbă corespunde unui ζ > 1 (aperiodic)?",o:["C","A","B","D"],a:[0],e:"Doar C urcă lent, fără nicio depășire a valorii 1, deci e aperiodică (ζ = 1,5). A are o depășire foarte mică (ζ = 0,707), deci nu e aperiodică."},
+{t:5,f:FG(PL.z05),q:"Răspunsul indicial din figură (ordinul II) depășește valoarea finală cu ≈ 16% și apoi se stabilizează. Ce poți spune despre ζ?",o:["0 < ζ < 1","ζ = 0","ζ = 1","ζ > 1"],a:[0],e:"O depășire urmată de amortizare înseamnă oscilant amortizat, deci 0 < ζ < 1 (mai exact ζ = 0,5, pentru că e^(−π·0,5/√0,75) ≈ 0,16). La ζ = 0 n-ar mai scădea, la ζ ≥ 1 n-ar avea depășire."},
+{t:5,f:FG(PL.z0),q:"Răspunsul indicial din figură oscilează la nesfârșit între 0 și 2. Corespunde lui:",o:["ζ = 0, poli ±jωₙ","0 < ζ < 1, poli complecși","ζ = 1, pol dublu real","ζ > 1, poli reali distincți"],a:[0],e:"Oscilația neamortizată înseamnă ζ = 0, cu polii pe axa imaginară. Sistemul e la limita de stabilitate, deci nu e stabil IMEM."},
+{t:5,f:FG(PL.unst),q:"Răspunsul la impuls din figură crește nelimitat. Ce poți spune despre sistem?",o:["are un pol în semiplanul drept","are toți polii în semiplanul stâng","are un pol dublu în origine","are poli pur imaginari ±jω"],a:[0],e:"Creșterea exponențială vine de la un pol cu Re > 0 (aici e x″ + 2x′ − 3x = u, cu polul s = 1). Polii imaginari ar da oscilații constante, iar un pol dublu în origine ar da o creștere liniară (rampă), nu exponențială."},
+{t:5,f:FG(PL.half),q:"Răspunsul indicial din figură tinde la 0,5 și ajunge la 63% din valoare după 0,5 s. El corespunde lui:",o:["1/(s + 2)","2/(s + 1)","1/(s + 1)","2/(s + 2)"],a:[0],e:"Valoarea finală e G(0) = 0,5, deci 1/(s+2) ✓ (celelalte dau 2, 1 și 1). Verificare: T = 1/2 = 0,5 s ✓. Același răspuns îl are și (s+4)/(s²+6s+8) din Exemplul 3."},
+{t:5,f:FG(D.rlc),q:"Pentru circuitul din figură (ieșirea pe condensator), funcția de transfer este:",o:["1/(LCs² + RCs + 1)","1/(LCs² + RLs + 1)","RCs/(LCs² + RCs + 1)","LCs²/(LCs² + RCs + 1)"],a:[0],e:"Divizor de impedanțe: (1/sC)/(R + sL + 1/sC). Înmulțind cu sC rezultă 1/(LCs² + RCs + 1), cu ωₙ = 1/√(LC) și ζ = (R/2)√(C/L)."},
+{t:5,f:FG(PL.osc),q:"Figura arată răspunsul la impuls g(t) = cos 2t + 3 sin 2t, care oscilează fără amortizare. Polii sistemului sunt:",o:["s = ±2j","s = −2 (dublu)","s = −6 și s = 4","s = −1 ± 2j"],a:[0],e:"O oscilație constantă cu ω = 2 înseamnă poli pe axa imaginară, ±2j (numitorul s² + 4). −1 ± 2j ar da o oscilație amortizată de e^(−t)."},
+{t:5,f:FG(PL.k2),q:"Care e factorul de amplificare k (valoarea de regim staționar) al sistemului din figură?",o:["2","1","2,7","0,5"],a:[0],e:"k se citește din valoarea la care se stabilizează curba, adică 2. Vârful de ≈ 2,7 e suprareglarea (ζ = 0,3), nu valoarea staționară."},
 // ---------- TEMA 6 ----------
 {t:6,q:"Un sistem este stabil IMEM dacă și numai dacă:",o:["toți polii au Re < 0","toate zerourile au Re < 0","toți polii au Re ≤ 0","cel puțin un pol are Re < 0"],a:[0],e:"IMEM = intrare mărginită, ieșire mărginită. Contează doar POLII (rădăcinile lui P(s)), care trebuie să aibă toți partea reală strict negativă. Zerourile nu contează."},
 {t:6,q:"Un polinom hurwitzian:",o:["are toate rădăcinile cu Re < 0","are toți coeficienții strict pozitivi","are toate rădăcinile reale și negative","are toate rădăcinile pe axa imaginară"],a:[0],e:"Definiția din 6.1: sistemul e stabil IMEM ⇔ P(s) e hurwitzian. Coeficienții pozitivi sunt doar o condiție necesară."},
@@ -293,7 +404,17 @@ const Q=[
 {t:6,q:"Dacă coeficientul lui sⁿ (α₀) e diferit de 1:",o:["împarți P(s) la α₀","sistemul e automat instabil","criteriile nu se mai pot aplica","se ignoră α₀ și se continuă"],a:[0],e:"Laboratorul dă ambele variante: normalizezi polinomul sau lucrezi direct cu α₀ în matricea Hurwitz sau în schema Routh."},
 {t:6,q:"Care afirmații despre stabilitatea IMEM sunt ADEVĂRATE?",o:["Zerourile nu influențează stabilitatea","Un pol în s = 0 face ca sistemul să nu fie stabil IMEM","Un coeficient negativ în numitor ⇒ instabil","La grad 2, coeficienții pozitivi garantează stabilitatea","Un coeficient negativ în NUMĂRĂTOR ⇒ instabil"],a:[0,1,2,3],e:"Stabilitatea ține doar de numitor. Un pol în 0 (integrator) e la limită: o treaptă la intrare dă o rampă nemărginită. La grad 2, s² + as + b e stabil ⇔ a, b > 0. Numărătorul (−ms + m, s − 1 etc.) nu contează."},
 {t:6,q:"Pentru polinomul de grad 2 s² + as + b, condiția de stabilitate este:",o:["a > 0 și b > 0","a > 0 și a² > 4b","a > b > 0, strict","b > 0, a oarecare"],a:[0],e:"La gradul 2, coeficienții pozitivi sunt condiție necesară ȘI suficientă. a² > 4b decide doar dacă polii sunt reali sau complecși."},
-{t:6,q:"Pentru grad mai mare decât 4, laboratorul recomandă:",o:["criteriul Routh","doar criteriul Hurwitz","calculul rădăcinilor de mână","teorema valorii finale"],a:[0],e:"Determinanții Hurwitz de ordin mare se calculează greu, pe când Routh merge linie cu linie. În MATLAB poți folosi și roots(den) sau scriptul stabilitate.m."}
+{t:6,q:"Pentru grad mai mare decât 4, laboratorul recomandă:",o:["criteriul Routh","doar criteriul Hurwitz","calculul rădăcinilor de mână","teorema valorii finale"],a:[0],e:"Determinanții Hurwitz de ordin mare se calculează greu, pe când Routh merge linie cu linie. În MATLAB poți folosi și roots(den) sau scriptul stabilitate.m."},
+{t:6,f:FG(pz([[-1,2],[-1,-2]])),q:"Polii din figură (−1 ± 2j) aparțin unui sistem:",o:["stabil, oscilant amortizat","stabil, aperiodic (fără oscilații)","instabil, oscilații crescătoare","la limita de stabilitate"],a:[0],e:"Re = −1 < 0 înseamnă stabil, iar partea imaginară ±2 dă oscilații. Deci oscilant amortizat (ca e^(−t)·sin 2t)."},
+{t:6,f:FG(pz([[0,2],[0,-2]])),q:"Polii din figură (±2j) aparțin unui sistem care:",o:["nu e stabil IMEM (la limită)","e stabil IMEM","e instabil, oscilații crescătoare","e stabil, oscilant amortizat"],a:[0],e:"Poli pe axa imaginară (Re = 0) dau oscilații neamortizate. Pentru stabilitate IMEM trebuie Re < 0 strict, deci sistemul nu e stabil IMEM (e la limita de stabilitate)."},
+{t:6,f:FG(pz([[-2,0],[1,0]])),q:"Sistemul cu polii din figură (−2 și 1) este:",o:["instabil (un pol în dreapta)","stabil (un pol în stânga ajunge)","la limita de stabilitate","stabil, aperiodic"],a:[0],e:"E suficient UN pol cu Re > 0 ca sistemul să fie instabil. Polul s = 1 dă un termen e^t care crește nelimitat."},
+{t:6,f:FG(pz([[-1,0],[-3,0]])),q:"Sistemul cu polii din figură (−1 și −3) este:",o:["stabil, răspuns aperiodic","stabil, răspuns oscilant amortizat","instabil","la limita de stabilitate"],a:[0],e:"Doi poli reali negativi: stabil și fără oscilații (ζ > 1). Oscilațiile ar cere poli complecși."},
+{t:6,f:FG(pz([[-2,0],[-0.5,1.5],[-0.5,-1.5],[0.5,0]])),q:"Câți poli are în semiplanul drept sistemul din figură (deci câte schimbări de semn ar avea prima coloană Routh)?",o:["1 (o schimbare de semn)","0 (prima coloană pozitivă)","2 (două schimbări de semn)","3 (trei schimbări de semn)"],a:[0],e:"Doar polul din s = 0,5 e în dreapta. În Routh, numărul schimbărilor de semn de pe prima coloană = numărul polilor din semiplanul drept, deci 1. Sistemul e instabil."},
+{t:6,f:FG(tb([['s³','1','0,5'],['s²','2','3'],['s¹','−1','0'],['s⁰','3','']])),q:"Schema Routh din figură e pentru s³ + 2s² + 0,5s + 3. Concluzia:",o:["instabil, 2 poli în dreapta","instabil, 1 pol în dreapta","stabil, toți polii în stânga","la limită, 2 poli pe axa jω"],a:[0],e:"Prima coloană e 1, 2, −1, 3, cu două schimbări de semn (2 → −1 și −1 → 3), deci 2 poli în semiplanul drept. Verificare cu regula de grad 3: 2·0,5 = 1 < 3, deci instabil."},
+{t:6,f:FG(tb([['3','1','0'],['4','a+1','3'],['0','0','4']],'mx')),q:"Matricea Hurwitz din figură este pentru s³ + 3s² + (a+1)s + 4. Cât e det H₂?",o:["3a − 1","3a + 3","3a − 4","a − 1"],a:[0],e:"det H₂ = 3·(a+1) − 1·4 = 3a − 1. Condiția det H₂ > 0 dă a > 1/3, exact domeniul din exemplul din laborator."},
+{t:6,f:FG(tb([['2','1','0','0'],['3','2','2','1'],['0','1','3','2'],['0','0','0','1']],'mx')),q:"Pentru ce polinom e construită matricea Hurwitz din figură?",o:["s⁴ + 2s³ + 2s² + 3s + 1","s⁴ + 3s³ + 2s² + 2s + 1","s⁴ + 2s³ + 3s² + 2s + 1","s⁴ + s³ + 2s² + 3s + 2"],a:[0],e:"Diagonala dă α₁, α₂, α₃, α₄ = 2, 2, 3, 1, iar prima coloană are α₁, α₃ = 2, 3. Deci s⁴ + 2s³ + 2s² + 3s + 1, exemplul din laborator (instabil, det H₃ = −1)."},
+{t:6,f:FG(pz([],1)),q:"Zona colorată din planul complex din figură reprezintă:",o:["zona polilor unui sistem stabil","zona zerourilor admise","zona polilor instabili","axa oscilațiilor neamortizate"],a:[0],e:"Semiplanul stâng (Re s < 0) e zona în care trebuie să fie TOȚI polii pentru stabilitate IMEM. Axa imaginară e exclusă (acolo sistemul e la limită)."},
+{t:6,f:FG(fb('k/(s²+s+3)','3/(s+2)','−',118)),q:"Pentru ce valori ale lui k e stabilă bucla din figură?",o:["−2 < k < 3","0 < k < 3","−2 < k < 15","k > −2"],a:[0],e:"Polinomul caracteristic e s³ + 3s² + 5s + 6 + 3k. 6 + 3k > 0 dă k > −2; regula de grad 3, 3·5 > 6 + 3k, dă k < 3."}
 ];
 const cnt={};Q.forEach(q=>{cnt[q.t]=(cnt[q.t]||0)+1;q.id=q.t+'-'+cnt[q.t]});
 const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
@@ -313,7 +434,7 @@ function card(it,sel,rev,num,tot){
  const q=it.q,m=multi(q);
  const ops=it.p.map(i=>{const on=sel.has(i),c=q.a.includes(i);let cl='opt'+(on?' on':'');if(rev){if(c)cl+=' ok';else if(on)cl+=' bad'}
   return `<button class="${cl}" data-act="pick" data-i="${i}"${rev?' disabled':''}><span class="mk${m?' sq':''}"></span><span>${q.o[i]}</span>${rev&&c?'<em>corect</em>':''}${rev&&on&&!c?'<em>greșit</em>':''}</button>`}).join('');
- return `<div class="qhead"><span class="tag">Tema ${q.t} · ${TN[q.t]}</span><span>${num} / ${tot}</span></div><p class="qt">${q.q}</p><p class="hint">${m?'Răspuns multiplu: alege toate variantele corecte':'Alege un singur răspuns'}</p><div class="opts">${ops}</div>${rev?expl(q,sel):''}`;
+ return `<div class="qhead"><span class="tag">Tema ${q.t} · ${TN[q.t]}</span><span>${num} / ${tot}</span></div><p class="qt">${q.q}</p>${q.f||''}<p class="hint">${m?'Răspuns multiplu: alege toate variantele corecte':'Alege un singur răspuns'}</p><div class="opts">${ops}</div>${rev?expl(q,sel):''}`;
 }
 function expl(q,sel){const f=score(q,sel);const c=f===1?'good':f>0?'part':'nope';const t=f===1?'Corect!':f>0?`Parțial corect (${Math.round(f*100)}%)`:(sel.size?'Greșit':'Fără răspuns');
  return `<div class="ex ${c}"><b>${t}</b><p><strong>Răspuns corect:</strong> ${q.a.map(i=>q.o[i]).join(' · ')}</p><p>${q.e}</p></div>`}
@@ -331,7 +452,7 @@ function vHome(){
  const rows=[3,4,5,6].map(t=>{const s=themeStats(t);return `<div class="stat"><b>Tema ${t}</b><div class="bar"><i style="width:${Math.round(100*s.seen/s.tot)}%"></i></div><span>${s.seen}/${s.tot}</span></div><div class="mut" style="margin:-6px 0 4px 6.2em;font-size:13px">${TN[t]}${s.acc!==null?` · ${s.acc}% corecte`:''}</div>`}).join('');
  const last=S.tests.slice(-3).reverse().map(x=>`<li>${x.d}: nota <b>${x.n}</b> / 10</li>`).join('');
  return `<h2>Pregătire pentru testul de joi</h2>
- <p class="mut">${Q.length} grile din Temele 3–6, fiecare cu explicație. Progresul se salvează pe telefonul tău.</p>
+ <p class="mut">${Q.length} grile din Temele 3–6 (${Q.filter(q=>q.f).length} cu figuri: scheme bloc, grafice, poli, tabele Routh), fiecare cu explicație. Progresul se salvează pe telefonul tău.</p>
  <div class="row"><a class="btn pri" href="#test">Simulare test (20 de grile)</a><a class="btn lime" href="#exersare">Exersează pe teme</a></div>
  <div class="row"><a class="btn" href="#fise">Fișe de recapitulare</a><a class="btn" href="#greseli">Greșelile mele (${S.wr.length})</a></div>
  <div class="panel"><h3 style="margin-top:0">Progresul tău</h3>${rows}${last?`<h3>Ultimele teste</h3><ul style="margin:0;padding-left:20px">${last}</ul>`:''}</div>
@@ -351,7 +472,7 @@ function vPractice(){
   const n=pool().length;
   return `<h2>Exersează</h2><p class="mut">Primești feedback după fiecare grilă: ce e corect, ce e greșit și de ce.</p>
   <div class="panel"><b>Tema</b><div class="chips">${chip('t','all','Toate')}${[3,4,5,6].map(t=>chip('t',String(t),`T${t} · ${TN[t]}`)).join('')}</div>
-  <b>Tip de grilă</b><div class="chips">${chip('k','all','Toate')}${chip('k','multi','Doar răspuns multiplu')}${chip('k','new','Doar nelucrate')}</div>
+  <b>Tip de grilă</b><div class="chips">${chip('k','all','Toate')}${chip('k','fig','Doar cu figuri')}${chip('k','multi','Doar răspuns multiplu')}${chip('k','new','Doar nelucrate')}</div>
   <p class="mut">${n} grile selectate, în ordine aleatoare.</p>
   <button class="btn pri" data-act="pstart"${n?'':' disabled'} style="width:100%">Începe</button></div>`;
  }
@@ -364,12 +485,12 @@ function vPractice(){
  <div class="panel">${card(it,P.sel,P.rev,P.i+1,P.list.length)}
  <div class="row">${P.rev?`<button class="btn pri" data-act="pnext">${P.i+1<P.list.length?'Următoarea →':'Vezi rezultatul'}</button>`:`<button class="btn pri" data-act="pcheck"${P.sel.size?'':' disabled'}>Verifică</button><button class="btn" data-act="pskip">Arată răspunsul</button>`}</div></div>`;
 }
-function pool(src){let qs=src||Q;if(!src){if(Pf.t!=='all')qs=qs.filter(q=>q.t===+Pf.t);if(Pf.k==='multi')qs=qs.filter(multi);if(Pf.k==='new')qs=qs.filter(q=>!S.st[q.id])}return qs}
+function pool(src){let qs=src||Q;if(!src){if(Pf.t!=='all')qs=qs.filter(q=>q.t===+Pf.t);if(Pf.k==='multi')qs=qs.filter(multi);if(Pf.k==='new')qs=qs.filter(q=>!S.st[q.id]);if(Pf.k==='fig')qs=qs.filter(q=>q.f)}return qs}
 function startPractice(qs){P={list:shuf(qs).map(item),i:0,sel:new Set,rev:false,ok:0,sum:0};}
 
 function vTest(){
  if(!T){const best=S.tests.length?Math.max(...S.tests.map(x=>x.n)):null;
-  return `<h2>Simulare test</h2><p class="mut">20 de grile amestecate (5 din fiecare temă), cu un singur răspuns sau cu răspunsuri multiple, ca pe Moodle. Răspunsurile și explicațiile apar abia la final.</p>
+  return `<h2>Simulare test</h2><p class="mut">20 de grile amestecate (5 din fiecare temă, dintre care 2 cu figuri), cu un singur răspuns sau cu răspunsuri multiple, ca pe Moodle. Răspunsurile și explicațiile apar abia la final.</p>
   <div class="panel"><ul style="margin:0 0 12px;padding-left:20px"><li>Cronometru orientativ de 30 de minute (nu te oprește).</li><li>Poți sări între întrebări și reveni.</li><li>La răspuns multiplu se acordă punctaj parțial: fiecare variantă greșită bifată scade din punctaj, ca pe Moodle.</li></ul>
   ${best!==null?`<p class="mut">Cea mai bună notă de până acum: <b>${best}</b>.</p>`:''}
   <button class="btn pri" data-act="tstart" style="width:100%">Începe testul</button></div>`}
@@ -392,7 +513,7 @@ function vResult(){
  <div class="row"><button class="btn pri" data-act="tnew">Test nou</button><button class="btn lime" data-act="tredo"${sc.some(x=>x<1)?'':' disabled'}>Exersează ce ai greșit</button></div></div>
  <h3>Răspunsurile tale</h3><p class="mut">Verde = corect, galben = parțial, roșu = greșit. Cele greșite sunt deschise.</p><div class="grid">${grid}</div>${rv}`;
 }
-function startTest(){const it=[];[3,4,5,6].forEach(t=>it.push(...shuf(Q.filter(q=>q.t===t)).slice(0,5)));T={items:shuf(it).map(item),ans:Array.from({length:20},()=>new Set),cur:0,start:Date.now(),fin:false,ask:false}}
+function startTest(){const it=[];[3,4,5,6].forEach(t=>{const a=Q.filter(q=>q.t===t);it.push(...shuf(a.filter(q=>q.f)).slice(0,2),...shuf(a.filter(q=>!q.f)).slice(0,3))});T={items:shuf(it).map(item),ans:Array.from({length:20},()=>new Set),cur:0,start:Date.now(),fin:false,ask:false}}
 function submitTest(){T.fin=true;T.ask=false;T.dur=Math.round((Date.now()-T.start)/1000);let tot=0;T.items.forEach((it,i)=>{const f=score(it.q,T.ans[i]);tot+=f;record(it.q,f===1)});const d=new Date();S.tests.push({d:`${d.getDate()}.${d.getMonth()+1} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`,n:Math.round(tot/2*100)/100});S.tests=S.tests.slice(-20);save()}
 
 function vWrong(){
@@ -401,7 +522,7 @@ function vWrong(){
  return `<h2>Greșelile mele</h2><p class="mut">Aici ajung grilele greșite la exersare sau la test. Când nimerești o grilă, ea dispare din listă.</p>
  <div class="panel"><div class="big">${qs.length}</div><p>grile de refăcut${qs.length?': '+by.filter(x=>x.n).map(x=>`T${x.t}: ${x.n}`).join(' · '):''}</p>
  <div class="row"><button class="btn pri" data-act="wstart"${qs.length?'':' disabled'}>Refă-le acum</button></div></div>
- ${qs.length?`<h3>Lista</h3>${qs.map(q=>`<details class="rv"><summary><span class="dot" style="background:var(--bad)"></span><span>${q.q}</span></summary><div class="in"><p><strong>Corect:</strong> ${q.a.map(i=>q.o[i]).join(' · ')}</p><p class="mut">${q.e}</p></div></details>`).join('')}`:'<p class="mut">Nicio greșeală salvată încă. Fă un test sau o rundă de exersare.</p>'}
+ ${qs.length?`<h3>Lista</h3>${qs.map(q=>`<details class="rv"><summary><span class="dot" style="background:var(--bad)"></span><span>${q.q}</span></summary><div class="in">${q.f||''}<p><strong>Corect:</strong> ${q.a.map(i=>q.o[i]).join(' · ')}</p><p class="mut">${q.e}</p></div></details>`).join('')}`:'<p class="mut">Nicio greșeală salvată încă. Fă un test sau o rundă de exersare.</p>'}
  <div class="panel"><b>Resetare</b><p class="mut">Șterge tot progresul de pe acest telefon.</p>${RA?`<div class="row"><button class="btn" data-act="reset2" style="border-color:var(--bad);color:var(--bad)">Da, șterge tot</button><button class="btn" data-act="reset0">Nu</button></div>`:'<button class="btn" data-act="reset1">Șterge progresul</button>'}</div>`;
 }
 
@@ -413,7 +534,7 @@ const F={
 <tr><td>sin ωt</td><td>ω/(s²+ω²)</td></tr><tr><td>cos ωt</td><td>s/(s²+ω²)</td></tr>
 <tr><td>e^(−at) sin ωt</td><td>ω/((s+a)²+ω²)</td></tr><tr><td>e^(−at) cos ωt</td><td>(s+a)/((s+a)²+ω²)</td></tr>
 <tr><td>u(t−τ)</td><td>e^(−τs)/s</td></tr><tr><td>(1/a²)(1 − cos at)</td><td>1/(s(s²+a²))</td></tr></table></div>
-<h3>Proprietăți</h3><ul>
+<h3>Semnale tipice</h3>${FG(PL.ut2)}<p class="mut">Treaptă întârziată u(t−2) → e^(−2s)/s. Un impuls dreptunghiular de durată τ se scrie u(t) − u(t−τ), deci (1 − e^(−τs))/s.</p>${FG(PL.dsin)}<p class="mut">e^(−t)·sin 2t → 2/((s+1)²+4). Înfășurătoarea dă deplasarea (s+1), oscilația dă ω = 2.</p><h3>Proprietăți</h3><ul>
 <li><b>Liniaritate:</b> αf + βg → αF + βG</li>
 <li><b>Derivare:</b> f′ → sF − f(0); f″ → s²F − s·f(0) − f′(0)</li>
 <li><b>Integrare:</b> ∫₀ᵗ f → F(s)/s</li>
@@ -434,7 +555,7 @@ laplace(sin(2*t))      % 2/(s^2+4)
 ilaplace(3/(s+9))      % 3*exp(-9*t)
 [r,p,k] = residue(num,den)  % r=reziduuri, p=poli, k=termen liber</pre>
 <div class="warn"><b>Capcane:</b> constanta 1 se transformă în 1/s, nu în 1; la sin ai ω la numărător, la cos ai s; pentru 6/(s²+4) originalul e 3 sin 2t, nu 6 sin 2t; e^(−3t) dă 1/(s+3), cu plus.</div>`,
-'4':`<h3>Cele trei conexiuni</h3><div class="scroll"><table><tr><th>Conexiune</th><th>Echivalent</th></tr>
+'4':`<h3>Cele trei conexiuni</h3>${FG(D.serie)}${FG(par('G₁(s)','G₂(s)','+','±'))}${FG(fb('G(s)','H(s)','−'))}<div class="scroll"><table><tr><th>Conexiune</th><th>Echivalent</th></tr>
 <tr><td>Serie</td><td>G₁·G₂·…·Gₙ (produs)</td></tr><tr><td>Paralel</td><td>±G₁ ± G₂ ± … (sumă cu semnele sumatorului)</td></tr>
 <tr><td>Reacție negativă</td><td>G₁ / (1 + G₁G₂)</td></tr><tr><td>Reacție pozitivă</td><td>G₁ / (1 − G₁G₂)</td></tr>
 <tr><td>Reacție unitară negativă</td><td>G/(1+G): numitor nou = numitor + numărător</td></tr></table></div>
@@ -443,9 +564,9 @@ ilaplace(3/(s+9))      % 3*exp(-9*t)
 <tr><td>Sumator: intrare → ieșire bloc</td><td>G pe semnalul U₂</td></tr><tr><td>Sumator: ieșire → intrare bloc</td><td>1/G pe U₂</td></tr>
 <tr><td>Ramificație: intrare → ieșire bloc</td><td>1/G pe ramură</td></tr><tr><td>Ramificație: ieșire → intrare bloc</td><td>G pe ramură</td></tr>
 <tr><td>Două sumatoare alăturate</td><td>nimic, le poți comuta</td></tr></table></div>
-<p><b>Ca să ții minte:</b> când muți în sensul semnalului, sumatorul ia G și ramificația ia 1/G; contra sensului, invers.</p>
+${FG(D.rSumOut)}${FG(D.rBrOut)}<p><b>Ca să ții minte:</b> când muți în sensul semnalului, sumatorul ia G și ramificația ia 1/G; contra sensului, invers.</p>
 <h3>Cum transfigurezi o schemă</h3><ol><li>Pornești din interior spre exterior.</li><li>Reduci serii, paralele și bucle elementare.</li><li>Unde buclele se încrucișează, muți un sumator sau o ramificație (cu compensare) până se separă.</li><li>Comuți sumatoarele dacă e nevoie, apoi reduci din nou.</li></ol>
-<h3>Motorul de curent continuu</h3><ul><li>u = Ri + L·di/dt + e; e = k₁ω; J·dω/dt = m_m − m_f − m; m_m = k₂i; m_f = k₃ω</li>
+<h3>Exemplu cu două bucle</h3>${FG(D.doua)}<p>Din interior spre exterior: Y/U = G₁G₂/(1 + G₁H₁ + G₁G₂H₂).</p><h3>Motorul de curent continuu</h3>${FG(D.motor.replace('>?<','>1/(Js)<'))}<ul><li>u = Ri + L·di/dt + e; e = k₁ω; J·dω/dt = m_m − m_f − m; m_m = k₂i; m_f = k₃ω</li>
 <li>Blocuri: 1/(Ls+R) (ordinul I), k₂, 1/(Js) (integrator), reacțiile k₃ (frecare) și k₁ (t.c.e.m.), ambele negative</li>
 <li>Ω(s) = G₀(s)U(s) − G₀ₘ(s)M(s)</li>
 <li>G₀ = k₂ / [LJs² + (RJ + Lk₃)s + Rk₃ + k₁k₂]</li><li>G₀ₘ = (Ls+R) / [același numitor]</li></ul>
@@ -458,8 +579,8 @@ ilaplace(3/(s+9))      % 3*exp(-9*t)
 <tr><td>Impuls δ(t)</td><td>1</td><td>g(t) = L⁻¹{G(s)} (funcție pondere)</td></tr>
 <tr><td>Treaptă u(t)</td><td>1/s</td><td>h(t) = L⁻¹{G(s)/s} (răspuns indicial)</td></tr></table></div>
 <p>g = dh/dt, iar h = ∫g. Valoarea finală a răspunsului indicial (sistem stabil) este <b>h(∞) = G(0)</b>.</p>
-<h3>Ordinul I: G = k/(Ts+1)</h3><ul><li>Pol: −1/T. k = amplificare, T = constantă de timp</li><li>g(t) = (k/T)e^(−t/T)</li><li>h(t) = k(1 − e^(−t/T))</li><li>La t = T: 63%; la 3T: 95%; la 4T: 98%</li><li>La sinus: |G(jω)| = k/√(1+ω²T²), care scade cu ω (trece-jos)</li></ul>
-<h3>Ordinul II: G = kωₙ²/(s² + 2ζωₙs + ωₙ²)</h3>
+<h3>Ordinul I: G = k/(Ts+1)</h3>${FG(PL.t1)}<p class="mut">Exemplu: k = 2, T = 2. Liniile punctate: la t = T curba e la 63% din k.</p><ul><li>Pol: −1/T. k = amplificare, T = constantă de timp</li><li>g(t) = (k/T)e^(−t/T)</li><li>h(t) = k(1 − e^(−t/T))</li><li>La t = T: 63%; la 3T: 95%; la 4T: 98%</li><li>La sinus: |G(jω)| = k/√(1+ω²T²), care scade cu ω (trece-jos)</li></ul>
+<h3>Ordinul II: G = kωₙ²/(s² + 2ζωₙs + ωₙ²)</h3>${FG(PL.zfamF)}
 <div class="scroll"><table><tr><th>ζ</th><th>Poli</th><th>Răspuns</th></tr>
 <tr><td>ζ < 0</td><td>în dreapta</td><td>instabil</td></tr>
 <tr><td>ζ = 0</td><td>±jωₙ</td><td>oscilant neamortizat</td></tr>
@@ -470,7 +591,7 @@ ilaplace(3/(s+9))      % 3*exp(-9*t)
 <li>Cu cât ζ e mai mic, cu atât vârful e mai mare și oscilațiile durează mai mult. Valoarea finală nu se schimbă.</li>
 <li>Rezonanță la ω ≈ ωₙ: |G| = k/(2ζ) (pentru ζ = 0,1, de 5 ori intrarea)</li>
 <li>h(t) = k[1 − e^(−ζωₙt)/√(1−ζ²) · sin(ωₙ√(1−ζ²)t + φ)], cu tg φ = √(1−ζ²)/ζ</li></ul>
-<h3>RLC serie (ieșire pe C)</h3><p>G = 1/(LCs² + RCs + 1); ωₙ = 1/√(LC); ζ = (R/2)√(C/L)</p>
+<h3>RLC serie (ieșire pe C)</h3>${FG(D.rlc)}<p>G = 1/(LCs² + RCs + 1); ωₙ = 1/√(LC); ζ = (R/2)√(C/L)</p>
 <h3>Exemplele și problemele din laborator</h3><ul>
 <li>y″ + 4y = u′ + 6u: g = cos 2t + 3 sin 2t (neamortizat)</li>
 <li>y″ + 6y′ + 8y = u′ + 4u: G = 1/(s+2), g = e^(−2t), h = ½(1 − e^(−2t)), h(∞) = 0,5</li>
@@ -480,7 +601,7 @@ impulseplot(G); grid on
 stepplot(G)              % sau step(G)
 hold                     % mai multe curbe pe aceeași figură</pre>
 <div class="warn">În Exemplul 3 al doilea rezultat e numit tot „răspuns la impuls”, dar h(t) = ½(1 − e^(−2t)) este răspunsul <b>indicial</b>.</div>`,
-'6':`<h3>Definiția</h3><p>Stabil IMEM (intrare mărginită, ieșire mărginită) ⇔ toți <b>polii</b> au Re < 0 ⇔ numitorul P(s) e hurwitzian. Zerourile nu contează.</p>
+'6':`<h3>Definiția</h3><p>Stabil IMEM (intrare mărginită, ieșire mărginită) ⇔ toți <b>polii</b> au Re < 0 ⇔ numitorul P(s) e hurwitzian. Zerourile nu contează.</p>${FG(pz([[-1,2],[-1,-2],[-3,0],[1,1],[1,-1]],1))}<p class="mut">Zona colorată e regiunea de stabilitate. În exemplu, polii −1 ± 2j și −3 sunt în regulă, dar perechea 1 ± j face sistemul instabil.</p>
 <h3>Verificări rapide (în ordinea asta)</h3><ol>
 <li><b>Lipsește un coeficient sau e ≤ 0?</b> Atunci e instabil, fără alte calcule.</li>
 <li><b>Grad 1 sau 2:</b> coeficienții pozitivi sunt suficienți.</li>
