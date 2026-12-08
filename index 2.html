@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grile Teoria Sistemelor</title>
+<meta name="claude:search" content="Aplicație de învățat pentru un test grilă de Teoria Sistemelor: transformata Laplace, scheme bloc, răspunsul în timp și stabilitatea IMEM. Are fișe de recapitulare, exersare pe teme cu explicații la fiecare răspuns, simulare de test cu 20 de întrebări și lista greșelilor. Seamănă cu un quiz Moodle, cu fundal verde închis și accente lime.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clar, ca un caiet de recapitulare bun înainte de examen
+   IDEA: o schemă bloc cu reacție — sumator, bloc G(s), buclă înapoi
+   PICTURE: diagrama bloc lime pe banda verde din antet
+   COLOUR and TYPE: verde închis #00463c, lime-alb #e6f5c8, coral #ff6f59 pentru greșit; Inter Tight + Inter
+   LAYOUT: o coloană de citit, bară de navigare jos pe telefon */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1714);--ink:light-dark(#10201c,#e6efe9);--mut:light-dark(#566661,#9db0a8);--card:light-dark(#f3f7f4,#13241f);--line:light-dark(#d9e3dd,#26392f);--g:#00463c;--gband:light-dark(#00463c,#06302a);--lime:#e6f5c8;--acc:light-dark(#0a7a5a,#7fdcae);--ok:light-dark(#0b7a4b,#6fd8a0);--okb:light-dark(#e3f6ea,#123826);--bad:light-dark(#c8371f,#ff8a75);--badb:light-dark(#ffe9e4,#3a1d17);--part:light-dark(#9a6500,#f2c060);--partb:light-dark(#fff4dc,#35290d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.1;text-wrap:balance;margin:0 0 .5em}
+h2{font-size:clamp(24px,5vw,32px)}h3{font-size:19px;margin-top:1.4em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--gband);color:var(--lime);padding:22px 0 26px}
+.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.top h1{font-size:clamp(28px,6vw,44px);color:#fff;margin:0 0 6px}
+.top p{margin:0;color:var(--lime);opacity:.9;font-size:15px}
+.top svg{width:100%;height:auto;max-height:150px}
+@media(max-width:560px){.top .wrap{grid-template-columns:1fr}.top svg{max-height:110px}}
+</style>
+<header class="top">
+ <div class="wrap">
+  <div>
+   <h1>Teoria Sistemelor</h1>
+   <p>Grile și fișe pentru testul din laboratoarele 3–6: Laplace, scheme bloc, răspuns în timp, stabilitate.</p>
+  </div>
+  <svg viewBox="0 0 320 140" role="img" aria-label="Schemă bloc cu reacție negativă">
+   <g fill="none" stroke="#e6f5c8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M8 55h52"/><path d="M52 49l8 6-8 6"/>
+    <circle cx="78" cy="55" r="16"/><path d="M70 55h16M78 47v16" stroke-width="2"/>
+    <path d="M94 55h42"/><path d="M128 49l8 6-8 6"/>
+    <rect x="136" y="30" width="86" height="50" rx="6" fill="#0a5a4d"/>
+    <path d="M222 55h90"/><path d="M304 49l8 6-8 6"/>
+    <circle cx="262" cy="55" r="4" fill="#e6f5c8"/>
+    <path d="M262 55v62h-72"/><path d="M198 111l-8 6 8 6"/>
+    <rect x="132" y="100" width="58" height="34" rx="6" fill="#0a5a4d"/>
+    <path d="M132 117H78V71"/><path d="M72 79l6-8 6 8"/>
+   </g>
+   <g fill="#e6f5c8" font-family="Inter Tight,Inter,sans-serif" font-weight="700">
+    <text x="179" y="61" text-anchor="middle" font-size="17">G(s)</text>
+    <text x="161" y="122" text-anchor="middle" font-size="14">H(s)</text>
+    <text x="10" y="44" font-size="13">U(s)</text><text x="276" y="44" font-size="13">Y(s)</text>
+    <text x="84" y="92" font-size="16" fill="#ff6f59">−</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<style>
+main{padding:22px 0 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 18px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;font-size:16px;text-decoration:none;color:var(--ink)}
+.btn.pri{background:var(--g);border-color:var(--g);color:#fff}
+.btn.lime{background:var(--lime);border-color:var(--lime);color:#00332b}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.row .btn{flex:1 1 150px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:14px 0}
+.mut{color:var(--mut);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.chip.on{background:var(--g);border-color:var(--g);color:#fff}
+.bar{height:10px;border-radius:6px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.stat{display:grid;grid-template-columns:5.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;padding:8px 0;font-size:15px}
+.stat b{font-weight:600}.stat span:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.steps{counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;position:relative;padding:6px 0 10px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:4px;width:30px;height:30px;border-radius:50%;background:var(--lime);color:#00332b;font-weight:700;display:grid;place-items:center;font-size:15px}
+</style>
+<main class="wrap" id="app" aria-live="polite"></main>
+
+<style>
+.qhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mut);margin-bottom:8px}
+.tag{background:var(--lime);color:#00332b;font-weight:700;border-radius:999px;padding:3px 10px;font-size:13px}
+.qt{font-size:18px;font-weight:600;margin:4px 0 6px;line-height:1.45}
+.hint{font-size:14px;color:var(--mut);margin:0 0 12px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:flex-start;gap:12px;text-align:left;width:100%;min-height:52px;padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);font-size:16px;line-height:1.45}
+.opt .mk{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--mut);margin-top:1px;position:relative}
+.opt .mk.sq{border-radius:5px}
+.opt.on{border-color:var(--acc);background:light-dark(#eef8f2,#163129)}
+.opt.on .mk{border-color:var(--acc);background:var(--acc)}
+.opt.on .mk::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid var(--bg);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.opt.ok{border-color:var(--ok);background:var(--okb)}
+.opt.bad{border-color:var(--bad);background:var(--badb)}
+.opt em{margin-left:auto;font-style:normal;font-size:13px;font-weight:700;white-space:nowrap;padding-left:8px}
+.opt.ok em{color:var(--ok)}.opt.bad em{color:var(--bad)}
+.opt[disabled]{cursor:default}
+.ex{margin-top:14px;border-radius:12px;padding:14px 16px;border-left:5px solid}
+.ex p{margin:.45em 0 0}
+.ex.good{background:var(--okb);border-color:var(--ok)}.ex.good b{color:var(--ok)}
+.ex.part{background:var(--partb);border-color:var(--part)}.ex.part b{color:var(--part)}
+.ex.nope{background:var(--badb);border-color:var(--bad)}.ex.nope b{color:var(--bad)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(42px,1fr));gap:6px;margin:12px 0}
+.grid button{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);font-weight:600;font-size:15px}
+.grid button.ans{background:var(--lime);color:#00332b;border-color:var(--lime)}
+.grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
+.grid button.r1{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.grid button.r0{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.grid button.rp{background:var(--partb);border-color:var(--part);color:var(--part)}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;white-space:nowrap}
+.timer.late{color:var(--bad)}
+.big{font-family:"Inter Tight",sans-serif;font-size:clamp(48px,14vw,76px);font-weight:700;line-height:1;margin:6px 0}
+details.rv{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+details.rv summary{padding:12px 14px;cursor:pointer;font-weight:600;list-style:none;display:flex;gap:10px;align-items:flex-start}
+details.rv summary::-webkit-details-marker{display:none}
+details.rv .in{padding:0 14px 14px}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:6px}
+.confirm{border:2px solid var(--bad);background:var(--badb)}
+</style>
+
+<style>
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 0 10px;scroll-snap-type:x proximity}
+.tabs .chip{flex:none}
+.fisa h3:first-child{margin-top:0}
+.fisa ul{padding-left:20px;margin:.4em 0}.fisa li{margin:.25em 0}
+.fisa table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 4px}
+.fisa td,.fisa th{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+.fisa th{font-size:13px;color:var(--mut);font-weight:600}
+.fisa td:first-child{white-space:nowrap}
+.warn{background:var(--partb);border-left:5px solid var(--part);padding:12px 14px;border-radius:10px;margin:12px 0}
+.tip{background:var(--okb);border-left:5px solid var(--ok);padding:12px 14px;border-radius:10px;margin:12px 0}
+pre{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;font-size:14px;overflow-x:auto}
+</style>
+
+<style>
+nav.bot{position:fixed;left:0;right:0;bottom:0;z-index:5;background:var(--gband);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom);border-top:1px solid #0a5a4d}
+nav.bot a{color:var(--lime);opacity:.75;text-decoration:none;text-align:center;padding:9px 2px 10px;font-size:12.5px;font-weight:600;min-height:58px;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav.bot a svg{width:22px;height:22px}
+nav.bot a.on{opacity:1;color:#fff}
+nav.bot a.on svg{stroke:#e6f5c8}
+@media(min-width:900px){nav.bot{position:sticky;top:0;bottom:auto;grid-template-columns:repeat(5,auto);justify-content:center;gap:24px}body{padding-bottom:0}nav.bot a{flex-direction:row;font-size:15px;min-height:52px}}
+</style>
+<nav class="bot" aria-label="Navigare">
+ <a href="#acasa" data-v="acasa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Acasă</a>
+ <a href="#fise" data-v="fise"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/></svg>Fișe</a>
+ <a href="#exersare" data-v="exersare"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Exersează</a>
+ <a href="#test" data-v="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg>Test</a>
+ <a href="#greseli" data-v="greseli"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></svg>Greșeli</a>
+</nav>
+
+<script>
+{
+const TN={3:'Laplace',4:'Scheme bloc',5:'Răspuns în timp',6:'Stabilitate'};
+const Q=[
+// ---------- TEMA 3 ----------
+{t:3,q:"Transformata Laplace a treptei unitare u(t) este:",o:["1/s","s","1","1/s²"],a:[0],e:"L{u(t)} = ∫₀^∞ e^(−st)dt = 1/s. «1» este transformata impulsului Dirac δ(t), iar 1/s² este a rampei t."},
+{t:3,q:"L{t} este:",o:["1/s²","1/s","2/s³","s²"],a:[0],e:"Regula tⁿ → n!/sⁿ⁺¹; pentru n = 1 rezultă 1/s². 2/s³ ar fi pentru t²."},
+{t:3,q:"L{t³} este:",o:["6/s⁴","3/s⁴","6/s³","1/s⁴"],a:[0],e:"tⁿ → n!/sⁿ⁺¹. Pentru n = 3: 3! = 6, iar puterea lui s este 4, deci 6/s⁴. Greșeala tipică e să uiți factorialul."},
+{t:3,q:"L{e^(−3t)} este:",o:["1/(s+3)","1/(s−3)","3/(s+3)","s/(s+3)"],a:[0],e:"e^(−αt) → 1/(s+α). Semnul se inversează: e^(−3t) are polul s = −3, deci 1/(s+3). 1/(s−3) ar fi pentru e^(3t)."},
+{t:3,q:"L{sin 2t} este:",o:["2/(s²+4)","s/(s²+4)","2/(s²−4)","1/(s²+4)"],a:[0],e:"sin αt → α/(s²+α²), cu α = 2 rezultă 2/(s²+4). s/(s²+4) e transformata lui cos 2t; s²−4 apare la sinh/cosh."},
+{t:3,q:"L{cos 5t} este:",o:["s/(s²+25)","5/(s²+25)","s/(s²+5)","s/(s²−25)"],a:[0],e:"cos αt → s/(s²+α²). În numitor apare α² = 25, nu 5. Cosinusul are s la numărător, sinusul are α."},
+{t:3,q:"Transformata Laplace a impulsului Dirac δ(t) este:",o:["1","1/s","0","s"],a:[0],e:"L{δ(t)} = 1. De aceea răspunsul la impuls are imaginea egală cu funcția de transfer: Y(s) = G(s)·1."},
+{t:3,q:"Teorema derivării originalului: L{f′(t)} =",o:["s·F(s) − f(0₊)","s·F(s) + f(0₊)","F(s)/s","F′(s)"],a:[0],e:"Condiția inițială se SCADE: sF(s) − f(0₊). F(s)/s e teorema integrării; F′(s) corespunde înmulțirii cu −t (derivarea imaginii)."},
+{t:3,q:"L{f″(t)} este:",o:["s²F(s) − s·f(0) − f′(0)","s²F(s) − f(0) − s·f′(0)","s²F(s) − f′(0)","s²F(s) + s·f(0) + f′(0)"],a:[0],e:"Se aplică de două ori teorema derivării. f(0) se înmulțește cu s, iar f′(0) nu."},
+{t:3,q:"Teorema integrării originalului: L{∫₀ᵗ f(τ)dτ} =",o:["F(s)/s","s·F(s)","F(s)/s²","F(s) − f(0)/s"],a:[0],e:"Integrarea în timp înseamnă împărțire la s. De aceea integratorul are funcția de transfer 1/s (la motor, 1/(Js))."},
+{t:3,q:"Teorema întârzierii: L{f(t−τ)} =",o:["e^(−sτ)·F(s)","e^(sτ)·F(s)","F(s−τ)·e^(−τ)","F(s)/(s+τ)"],a:[0],e:"Întârzierea cu τ înmulțește imaginea cu e^(−sτ). Deplasarea lui s, F(s±a), vine din înmulțirea cu o exponențială în timp, nu din întârziere."},
+{t:3,q:"L{e^(−2t)·sin 3t} este:",o:["3/((s+2)²+9)","3/((s−2)²+9)","(s+2)/((s+2)²+9)","3/(s²+9) · 1/(s+2)"],a:[0],e:"Teorema deplasării: înmulțirea cu e^(−at) înlocuiește s cu s+a. sin 3t → 3/(s²+9), deci 3/((s+2)²+9). Varianta cu (s+2) la numărător e pentru cosinus. Produsul a două imagini corespunde convoluției, nu produsului în timp."},
+{t:3,q:"L{t·e^(−4t)} este:",o:["1/(s+4)²","1/(s+4)","1/(s²+4)","4/(s+4)²"],a:[0],e:"Rândul 20 din tabel: t·e^(−αt) → 1/(s+α)². Polul dublu în s = −4 vine de la factorul t."},
+{t:3,q:"L{u(t−2)} (treaptă întârziată cu 2 s) este:",o:["e^(−2s)/s","1/(s−2)","e^(2s)/s","e^(−2s)/s²"],a:[0],e:"u(t) → 1/s, iar întârzierea cu 2 s înmulțește cu e^(−2s). 1/(s−2) ar fi transformata lui e^(2t)."},
+{t:3,q:"Teorema valorii finale spune că:",o:["f(∞) = lim s→0 de s·F(s)","f(∞) = lim s→∞ de s·F(s)","f(∞) = lim s→0 de F(s)","f(0₊) = lim s→0 de s·F(s)"],a:[0],e:"Valoarea finală se ia cu s → 0, iar cea inițială cu s → ∞; în ambele cazuri F(s) se înmulțește cu s. Valoarea finală are sens doar dacă f(t) are limită (sistem stabil)."},
+{t:3,q:"Pentru F(s) = 2/(s(s+1)), valoarea finală f(∞) este:",o:["2","0","1","∞"],a:[0],e:"s·F(s) = 2/(s+1), care tinde la 2 când s → 0. Verificare: f(t) = 2(1 − e^(−t)) → 2."},
+{t:3,q:"Pentru F(s) = (3s+1)/(s(s+2)), valoarea inițială f(0₊) este:",o:["3","0","1/2","1"],a:[0],e:"s·F(s) = (3s+1)/(s+2), care tinde la 3 când s → ∞ (raportul coeficienților dominanți). 1/2 e valoarea FINALĂ (s → 0)."},
+{t:3,q:"Originalul lui F(s) = 1/(s² + 5s + 4) este:",o:["(1/3)(e^(−t) − e^(−4t))","(1/3)(e^(t) − e^(4t))","e^(−t) − e^(−4t)","(1/3)(e^(−4t) − e^(−t))"],a:[0],e:"s²+5s+4 = (s+1)(s+4). A = 1/(−1+4) = 1/3, B = 1/(−4+1) = −1/3. Exemplul 2 din laborator."},
+{t:3,q:"Originalul lui F(s) = 1/(s(s+2)) este:",o:["(1/2)(1 − e^(−2t))","(1/2)(1 + e^(−2t))","1 − e^(−2t)","2(1 − e^(−2t))"],a:[0],e:"A/s + B/(s+2): A = 1/2 (din s = 0), B = 1/(−2) = −1/2. Același rezultat apare ca răspuns indicial în Tema 5."},
+{t:3,q:"Originalul lui F(s) = (s+6)/(s²+4) este:",o:["cos 2t + 3 sin 2t","cos 2t + 6 sin 2t","cos 2t + 3 sin t","e^(−6t)·cos 2t"],a:[0],e:"Se desparte: s/(s²+4) → cos 2t, iar 6/(s²+4) = 3·2/(s²+4) → 3 sin 2t. Greșeala tipică e 6 sin 2t, adică uiți să împarți la ω = 2."},
+{t:3,q:"Originalul lui F(s) = 1/(s(s²+4)) este:",o:["(1/4)(1 − cos 2t)","(1/2)(1 − cos 2t)","1 − cos 2t","(1/4) sin 2t"],a:[0],e:"Rândul 32: 1/(s(s²+α²)) → (1/α²)(1 − cos αt). Cu α = 2 rezultă (1/4)(1 − cos 2t). Problema c) din 3.3."},
+{t:3,q:"Originalul lui F(s) = 1/(s²+4s+3) este:",o:["(1/2)(e^(−t) − e^(−3t))","e^(−t) − e^(−3t)","(1/2)(e^(−3t) − e^(−t))","(1/3)(e^(−t) − e^(−3t))"],a:[0],e:"(s+1)(s+3): A = 1/(−1+3) = 1/2, B = 1/(−3+1) = −1/2. Problema a) din 3.3."},
+{t:3,q:"Originalul lui F(s) = (s+1)/(s²+7s+12) este:",o:["−2e^(−3t) + 3e^(−4t)","2e^(−3t) − 3e^(−4t)","−3e^(−3t) + 2e^(−4t)","3e^(−3t) − 2e^(−4t)"],a:[0],e:"(s+3)(s+4). A (s = −3) = (−2)/(1) = −2. B (s = −4) = (−3)/(−1) = 3. Verificare: −2(s+4) + 3(s+3) = s + 1. Problema g)."},
+{t:3,q:"Originalul lui F(s) = (2s+1)/(s²+2s+5) este:",o:["e^(−t)(2cos 2t − (1/2) sin 2t)","e^(−t)(2cos 2t + (1/2) sin 2t)","e^(−t)(2cos 2t − sin 2t)","e^(−2t)(2cos t − (1/2) sin t)"],a:[0],e:"Completezi pătratul: s²+2s+5 = (s+1)² + 4. Numărătorul se scrie 2s+1 = 2(s+1) − 1. Primul termen dă 2e^(−t)cos 2t, al doilea −(1/2)·2/((s+1)²+4) dă −(1/2)e^(−t) sin 2t. Problema j)."},
+{t:3,q:"L{1 + e^(−2t) + 3e^(5t)} este:",o:["1/s + 1/(s+2) + 3/(s−5)","1/s + 1/(s−2) + 3/(s+5)","1 + 1/(s+2) + 3/(s−5)","1/s + 1/(s+2) + 1/(s−5)"],a:[0],e:"Liniaritate, termen cu termen. Constanta 1 → 1/s (nu 1!), e^(−2t) → 1/(s+2), 3e^(5t) → 3/(s−5). Problema e)."},
+{t:3,q:"L{sin 2t + 3cos t} este:",o:["2/(s²+4) + 3s/(s²+1)","2/(s²+4) + 3/(s²+1)","s/(s²+4) + 3s/(s²+1)","2/(s²+2) + 3s/(s²+1)"],a:[0],e:"sin 2t → 2/(s²+4); cos t → s/(s²+1), înmulțit cu 3."},
+{t:3,q:"Care sunt metodele de calcul ale transformatei Laplace inverse prezentate în laborator?",o:["Identificarea în tabel / din proprietăți","Descompunerea în fracții simple","Metoda reziduurilor","Criteriul lui Hurwitz aplicat numitorului","Citirea directă din diagrama Bode"],a:[0,1,2],e:"Laboratorul dă trei metode: identificare, fracții simple, reziduuri. Hurwitz e criteriu de stabilitate (Tema 6). Diagrama Bode descrie răspunsul în frecvență și nu e o metodă de inversare."},
+{t:3,q:"Care sunt condițiile pentru ca f(t) să fie funcție original (conform laboratorului)?",o:["f(t) = 0 pentru t < 0","f(t) derivabilă pe porțiuni","f(t) mărginită","f(t) periodică","f(t) continuă pe tot ℝ"],a:[0,1,2],e:"Cele trei condiții din laborator: nulă pentru t < 0, derivabilă pe porțiuni, mărginită. Periodicitatea nu e cerută, iar continuitatea nu e necesară: treapta are salt și e totuși funcție original."},
+{t:3,q:"Reziduul lui F(s)·e^(st) într-un pol simplu s₁ este:",o:["lim s→s₁ de (s − s₁)·F(s)·e^(st)","lim s→s₁ de F(s)·e^(st)/(s − s₁)","derivata lui (s − s₁)²F(s)e^(st)","F(s₁)"],a:[0],e:"Pentru un pol simplu înmulțești cu (s − s₁), ca să dispară polul, apoi pui s = s₁. La un pol multiplu de ordin n apare derivata de ordin n−1 împărțită la (n−1)!."},
+{t:3,q:"Ce funcții MATLAB din laborator lucrează cu transformata Laplace?",o:["laplace","ilaplace","residue","stepplot","feedback"],a:[0,1,2],e:"laplace și ilaplace (simbolic, cu syms s t), plus residue pentru fracții simple. stepplot e din Tema 5, feedback din Tema 4."},
+{t:3,q:"În [r,p,k] = residue(num,den), vectorul k reprezintă:",o:["termenul liber (partea întreagă)","reziduurile (coeficienții fracțiilor)","polii (rădăcinile numitorului)","zerourile (rădăcinile numărătorului)"],a:[0],e:"r = reziduuri, p = poli, k = termen liber. k apare când gradul numărătorului ≥ gradul numitorului (în exemplu, k = 2)."},
+{t:3,q:"În y″ + 4y′ + 3y = 2·u(t), cu y(0) = 1 și y′(0) = 0, termenul 4y′ devine în Laplace:",o:["4sY(s) − 4","4sY(s) − 1","4sY(s)","4sY(s) + 4"],a:[0],e:"L{4y′} = 4(sY − y(0)) = 4sY − 4. În rezolvarea din laborator apare „−1”, o greșeală de calcul. Corect: Y(s)(s²+4s+3) = 2/s + s + 4."},
+{t:3,q:"Variabila complexă s din transformata Laplace este:",o:["s = σ + jω","s = jω","s = σ","s = ω + jσ"],a:[0],e:"s = σ + jω. Pentru σ = 0 (s = jω) se obține răspunsul în frecvență (Fourier)."},
+{t:3,q:"L{e^(−at)·cos βt} este:",o:["(s+a)/((s+a)² + β²)","β/((s+a)² + β²)","s/((s+a)² + β²)","(s−a)/((s−a)² + β²)"],a:[0],e:"cos βt → s/(s²+β²). Deplasarea s → s+a se aplică peste tot, inclusiv la numărător."},
+{t:3,q:"Transformata lui f(t) = 1 − e^(−αt) este:",o:["α/(s(s+α))","1/(s(s+α))","α/(s+α)","1/s − 1/(s−α)"],a:[0],e:"1/s − 1/(s+α) = α/(s(s+α)). În tabelul din laborator e tipărit 1 − e^(αt), greșit: corect e cu minus în exponent."},
+// ---------- TEMA 4 ----------
+{t:4,q:"Funcția de transfer echivalentă a n blocuri în SERIE este:",o:["produsul G₁·G₂·…·Gₙ","suma G₁+G₂+…+Gₙ","G₁/(1+G₁G₂)","produsul inverselor"],a:[0],e:"Serie: ieșirea unuia e intrarea următorului, deci se înmulțesc. Suma e pentru paralel, G₁/(1±G₁G₂) pentru reacție."},
+{t:4,q:"Funcția de transfer echivalentă a blocurilor în PARALEL este:",o:["suma algebrică ±G₁ ± G₂ ± …","produsul G₁·G₂·…·Gₙ al funcțiilor","raportul G₁ / (1 + G₁G₂)","suma inverselor 1/G₁ + 1/G₂ + …"],a:[0],e:"Paralel = sumă algebrică, cu semnele din sumator. Dacă o ramură intră cu minus, se scade (ex.: G₁₁ = G₁ − G₇)."},
+{t:4,q:"Reacție NEGATIVĂ, calea directă G₁, calea de reacție G₂. Funcția echivalentă este:",o:["G₁/(1 + G₁G₂)","G₁/(1 − G₁G₂)","G₁G₂/(1 + G₁G₂)","G₁/(1 + G₂)"],a:[0],e:"Calea directă supra (1 ± bucla deschisă). La reacție negativă numitorul are plus. G₁G₂ e funcția buclei deschise."},
+{t:4,q:"La reacție POZITIVĂ, numitorul funcției echivalente este:",o:["1 − G₁G₂","1 + G₁G₂","G₁G₂ − 1","1 + G₁"],a:[0],e:"Semnul din numitor e OPUS semnului reacției: reacția pozitivă dă minus, reacția negativă dă plus. Capcană frecventă."},
+{t:4,q:"G(s) = 2/(s²+2s) cu reacție negativă unitară (H = 1). Funcția în circuit închis:",o:["2/(s²+2s+2)","2/(s²+2s−2)","2/(s²+2s+1)","(s²+2s)/(s²+2s+2)"],a:[0],e:"G/(1+G) = 2/(s²+2s+2). Truc: la reacție negativă unitară, numitorul închis = numitor + numărător."},
+{t:4,q:"1/(s+3) și 3/(s+1) în paralel (ambele cu +) dau:",o:["(4s+10)/(s²+4s+3)","(3s+10)/(s²+4s+3)","(4s+6)/(s²+4s+3)","(s+4)/(s²+4s+3)"],a:[0],e:"[(s+1) + 3(s+3)] / ((s+3)(s+1)) = (4s+10)/(s²+4s+3). Exemplul din 4.4 (parallel)."},
+{t:4,q:"1/s și 2/(s+2) în serie dau:",o:["2/(s²+2s)","2/(s+2s)","(s+4)/(s²+2s)","2/(s²+2)"],a:[0],e:"Produs: 2/(s(s+2)) = 2/(s²+2s). În MATLAB series dă num = [0 0 2], den = [1 2 0]."},
+{t:4,q:"Rezultatul final al exemplului din 4.4 (Fig. 4.20) este:",o:["(8s+20)/(s⁴+6s³+11s²+14s+20)","(8s+20)/(s⁴+6s³+11s²+6s)","(4s+10)/(s⁴+6s³+11s²+14s+20)","2/(s²+2s+2)"],a:[0],e:"Paralelul (4s+10)/(s²+4s+3), în serie cu 2/(s²+2s), dă (8s+20)/(s⁴+6s³+11s²+6s). Reacția negativă unitară adaugă numărătorul la numitor: 6s + 8s + 20 → 14s + 20. (8s+20)/(s⁴+6s³+11s²+6s) e doar rezultatul seriei, înainte de reacție."},
+{t:4,q:"Ce funcții MATLAB conectează două sisteme (Control System Toolbox)?",o:["series","parallel","feedback","residue","ilaplace"],a:[0,1,2],e:"series = serie, parallel = paralel, feedback = reacție. residue și ilaplace sunt din Tema 3."},
+{t:4,q:"În feedback(num1,den1,num2,den2,−1), argumentul −1 înseamnă:",o:["reacție negativă","reacție pozitivă","reacție unitară","inversarea ieșirii"],a:[0],e:"−1 = reacție negativă (și valoarea implicită), +1 = reacție pozitivă. Reacția e unitară doar pentru că acolo num = den = [0 1]."},
+{t:4,q:"Muți un SUMATOR de la intrarea la ieșirea blocului G. Semnalul U₂ trebuie să treacă prin:",o:["un bloc G","un bloc 1/G","un bloc 1 + G","nimic"],a:[0],e:"Inițial U₂ era amplificat de G. După mutare, ca rezultatul să rămână același, U₂ trece și el prin G. Regula 4°."},
+{t:4,q:"Muți un SUMATOR de la ieșirea la intrarea blocului G. U₂ trebuie să treacă prin:",o:["1/G","G","G²","G − 1"],a:[0],e:"Acum U₂ ar fi amplificat de G, deși inițial nu era, așa că îl compensezi cu 1/G. Regula 5°. Așa apar G₁₂⁻¹ și G₃/G₅, G₇/G₅ în exemple."},
+{t:4,q:"Muți un PUNCT DE RAMIFICAȚIE de la intrarea la ieșirea blocului G. Ramura trece prin:",o:["1/G","G","1 + G","nimic"],a:[0],e:"Ramura trebuia să ducă U, dar acum pleacă din Y = G·U; înmulțești cu 1/G ca să obții iar U. Regula 6°."},
+{t:4,q:"Muți un PUNCT DE RAMIFICAȚIE de la ieșirea la intrarea blocului G. Ramura trece prin:",o:["G","1/G","G²","nimic"],a:[0],e:"Ramura trebuia să ducă Y = G·U, dar acum pleacă din U, așa că trece prin G. Regula 7°."},
+{t:4,q:"Care transfigurări introduc un bloc invers G⁻¹(s)?",o:["Sumator mutat de la ieșire la intrarea blocului","Punct de ramificație mutat de la intrare la ieșirea blocului","Sumator mutat de la intrare la ieșirea blocului","Punct de ramificație mutat de la ieșire la intrarea blocului","Comutarea a două sumatoare consecutive, fără ramificații"],a:[0,1],e:"Ca să ții minte: când muți ceva în sensul semnalului peste bloc, sumatorul primește G, iar ramificația primește 1/G; invers, când muți contra sensului. Comutarea sumatoarelor nu adaugă blocuri."},
+{t:4,q:"Comutativitatea sumatoarelor (8°) permite:",o:["schimbarea ordinii a două sumatoare alăturate","mutarea unui sumator peste un bloc, fără compensare","înlocuirea a două sumatoare cu un singur bloc G","schimbarea semnelor de la intrările sumatoarelor"],a:[0],e:"Adunarea e comutativă, deci ordinea sumatoarelor alăturate nu contează. Dacă între ele e un punct de ramificație, nu le poți inversa direct."},
+{t:4,q:"La transfigurarea unei scheme complexe pornești:",o:["din interior spre exterior","din exterior spre interior","de la bucla de reacție principală","de la ieșire, obligatoriu"],a:[0],e:"Pasul 1 din Exemplul 1: reduci întâi conexiunile elementare interioare, apoi buclele mari."},
+{t:4,q:"Funcția buclei deschise (în punctul P) pentru reacția cu G₁ pe calea directă și G₂ pe reacție:",o:["G₁·G₂","G₁/(1+G₁G₂)","G₂","G₁ + G₂"],a:[0],e:"Bucla deschisă = produsul tuturor blocurilor de pe buclă. Ea apare în numitorul funcției închise: 1 ± G₁G₂."},
+{t:4,q:"Motorul de c.c.: numitorul corect al lui G₀(s) și G₀ₘ(s) este:",o:["LJs² + (RJ + Lk₃)s + Rk₃ + k₁k₂","(L+J)s² + (RJ+Lk₃)s + Rk₃ + k₁k₂","LJs² + (R+L)s + k₁k₂","(Ls+R)(Js+k₃)"],a:[0],e:"(Ls+R)(Js+k₃) + k₁k₂ = LJs² + (Lk₃+RJ)s + Rk₃ + k₁k₂. În laborator e tipărit (L+J)s², o greșeală: (Ls)(Js) = LJs². Dacă la test apare forma din laborator, recunoaște-o după restul termenilor."},
+{t:4,q:"La motorul de c.c., mărimea perturbatoare este:",o:["cuplul de sarcină M(s)","tensiunea de comandă U(s)","t.c.e.m. E(s)","curentul I(s)"],a:[0],e:"Ω(s) = G₀(s)U(s) − G₀ₘ(s)M(s). U e comanda, iar M (cuplul de sarcină) perturbă viteza."},
+{t:4,q:"În schema bloc a motorului de c.c. există:",o:["o reacție negativă prin k₁ (t.c.e.m.)","o reacție negativă prin k₃ (frecare)","un integrator 1/(Js)","un element de ordinul I 1/(Ls+R)","o reacție pozitivă prin k₂"],a:[0,1,2,3],e:"Două reacții negative: E = k₁Ω (blocul 8) și M_f = k₃Ω (blocul 7). 1/(Js) e integratorul, 1/(Ls+R) e elementul de ordinul I. k₂ e doar un câștig pe calea directă (M_m = k₂I)."},
+{t:4,q:"Integratorul 1/(Js) cu reacția negativă k₃ e echivalent cu:",o:["1/(Js + k₃)","k₃/(Js+1)","1/(Js − k₃)","Js/(Js+k₃)"],a:[0],e:"(1/Js)/(1 + k₃/Js) = 1/(Js + k₃). E blocul (5,6,7) din Fig. 4.17."},
+{t:4,q:"K/(s+1) cu reacție negativă unitară:",o:["K/(s + 1 + K)","K/(s + 1 − K)","K/(s+1)","1/(s + 1 + K)"],a:[0],e:"Numitor închis = numitor + numărător = s + 1 + K. Polul ajunge în −(1+K), deci sistemul devine mai rapid."},
+{t:4,q:"k/(s²+s+3) pe calea directă, 3/(s+2) pe reacție negativă. Funcția închisă:",o:["k(s+2)/((s²+s+3)(s+2) + 3k)","k/((s²+s+3)(s+2) + 3k)","k(s+2)/((s²+s+3)(s+2) − 3k)","3k/((s²+s+3)(s+2) + k)"],a:[0],e:"G₁/(1+G₁G₂): numitorul reacției (s+2) urcă la numărător, iar numitorul devine (s²+s+3)(s+2) + 3k = s³+3s²+5s+6+3k. Problema g) din Tema 6."},
+{t:4,q:"G₁, G₂, G₃ în serie, cu reacție negativă H de la ieșire la intrare:",o:["G₁G₂G₃/(1 + G₁G₂G₃H)","G₁G₂G₃/(1 + H)","(G₁+G₂+G₃)/(1 + H)","G₁G₂G₃/(1 − G₁G₂G₃H)"],a:[0],e:"Întâi faci seria (produsul), apoi reacția. Bucla deschisă conține toate blocurile de pe buclă, inclusiv H."},
+{t:4,q:"În Exemplul 1 (Fig. 4.4), G₄ cu reacția negativă G₆ dă:",o:["G₁₃ = G₄/(1 + G₄G₆)","G₁₃ = G₄G₆","G₁₃ = G₄ − G₆","G₁₃ = G₄/(1 − G₄G₆)"],a:[0],e:"Reacție negativă clasică: G₄ pe calea directă, G₆ pe reacție."},
+{t:4,q:"Schema bloc a unui sistem reprezintă:",o:["imaginea grafică a relațiilor cauzale dintre mărimi","schema electrică a circuitului, cu toate componentele","diagrama Bode a sistemului (amplitudine și fază)","polinomul caracteristic scris sub formă grafică"],a:[0],e:"Definiția din 4.1: schema bloc arată grafic relațiile de cauzalitate dintre mărimi, prin funcții de transfer și blocuri cu transfer unidirecțional."},
+// ---------- TEMA 5 ----------
+{t:5,q:"Răspunsul la impuls g(t) al unui sistem G(s) este:",o:["g(t) = L⁻¹{G(s)}","g(t) = L⁻¹{G(s)/s}","g(t) = L⁻¹{s·G(s)}","g(t) = G(0)"],a:[0],e:"Pentru u = δ(t), U(s) = 1, deci Y(s) = G(s). g(t) se numește și funcție pondere. G(s)/s dă răspunsul indicial."},
+{t:5,q:"Răspunsul indicial h(t) (la treaptă unitară) este:",o:["h(t) = L⁻¹{G(s)/s}","h(t) = L⁻¹{G(s)}","h(t) = L⁻¹{s·G(s)}","h(t) = L⁻¹{G(s)/s²}"],a:[0],e:"Treapta are imaginea 1/s, deci H(s) = G(s)/s. G(s)/s² ar fi răspunsul la rampă."},
+{t:5,q:"Relațiile corecte dintre g(t) și h(t) sunt:",o:["g(t) = dh/dt","h(t) = ∫₀ᵗ g(τ)dτ","h(t) = u(t) * g(t) (convoluție)","g(t) = ∫₀ᵗ h(τ)dτ","h(t) = g(t)/t"],a:[0,1,2],e:"Treapta e integrala impulsului, așa că h e integrala lui g, iar g e derivata lui h. Laboratorul scrie și h = u * g."},
+{t:5,q:"Elementul de întârziere de ordinul I (T₁) are funcția de transfer:",o:["k/(Ts + 1)","k/(Ts)","kωₙ²/(s² + 2ζωₙs + ωₙ²)","kTs/(Ts + 1)"],a:[0],e:"Din Ty′ + y = ku rezultă G = k/(Ts+1), cu k factorul de amplificare și T constanta de timp. k/(Ts) e un integrator."},
+{t:5,q:"Polul elementului k/(Ts+1) este:",o:["p = −1/T","p = −T","p = 1/T","p = −k/T"],a:[0],e:"Ts + 1 = 0 ⇒ s = −1/T. Pentru T > 0 polul e în semiplanul stâng, deci elementul e stabil."},
+{t:5,q:"Răspunsul indicial al elementului T₁ este:",o:["h(t) = k(1 − e^(−t/T))","h(t) = (k/T)·e^(−t/T)","h(t) = k(1 + e^(−t/T))","h(t) = k(1 − e^(−Tt))"],a:[0],e:"Relația 5.16. (k/T)e^(−t/T) e răspunsul la IMPULS. Exponentul e −t/T, nu −Tt."},
+{t:5,q:"Răspunsul la impuls al elementului T₁ este:",o:["g(t) = (k/T)·e^(−t/T)","g(t) = k(1 − e^(−t/T))","g(t) = k·e^(−t/T)","g(t) = kT·e^(−t/T)"],a:[0],e:"k/(Ts+1) = (k/T)·1/(s + 1/T), deci g(t) = (k/T)e^(−t/T). Începe din k/T și scade exponențial."},
+{t:5,q:"La t = T, răspunsul indicial al lui T₁ atinge aproximativ:",o:["63% din valoarea finală","50% din valoarea finală","95% din valoarea finală","37% din valoarea finală"],a:[0],e:"1 − e^(−1) ≈ 0,632. După 3T ajunge la ≈ 95%, după 4T la ≈ 98%. Valoarea finală e k."},
+{t:5,q:"Durata regimului tranzitoriu (banda de 5%) pentru ordinul I este aproximativ:",o:["3T","T","T/3","10T"],a:[0],e:"1 − e^(−3) ≈ 0,95. Pentru banda de 2% se ia ≈ 4T."},
+{t:5,q:"Forma standard a elementului de ordinul II (T₂) este:",o:["kωₙ²/(s² + 2ζωₙs + ωₙ²)","kωₙ²/(s² + 2ζωₙ²s + ωₙ²)","kωₙ²/(s² + ζωₙs + ωₙ²)","k/(s² + 2ζωₙs + ωₙ)"],a:[0],e:"Vine din y″ + 2ζωₙy′ + ωₙ²y = kωₙ²u, cu ζ factorul de amortizare și ωₙ pulsația naturală."},
+{t:5,q:"Pentru G(s) = 1/(s² + s + 1):",o:["ωₙ = 1, ζ = 0,5","ωₙ = 1, ζ = 1","ωₙ = 0,5, ζ = 1","ωₙ = 1, ζ = 0,25"],a:[0],e:"ωₙ² = 1 ⇒ ωₙ = 1; 2ζωₙ = 1 ⇒ ζ = 0,5. E elementul T₂ din figurile 5.2 și 5.4, cu oscilație amortizată."},
+{t:5,q:"Pentru G(s) = 16/(s² + 4s + 16):",o:["ωₙ = 4, ζ = 0,5","ωₙ = 16, ζ = 0,25","ωₙ = 4, ζ = 1","ωₙ = 4, ζ = 0,25"],a:[0],e:"ωₙ² = 16 ⇒ ωₙ = 4; 2ζ·4 = 4 ⇒ ζ = 0,5."},
+{t:5,q:"Dacă 0 < ζ < 1, răspunsul elementului de ordinul II este:",o:["oscilant amortizat","aperiodic, fără oscilații","oscilant neamortizat","instabil, cu oscilații crescătoare"],a:[0],e:"Polii s₁,₂ = −ζωₙ ± jωₙ√(1−ζ²): partea reală negativă dă amortizarea, partea imaginară dă oscilația."},
+{t:5,q:"Dacă ζ = 0, răspunsul elementului de ordinul II este:",o:["oscilant neamortizat","oscilant amortizat","aperiodic critic","instabil exponențial"],a:[0],e:"Polii sunt pe axa imaginară, deci oscilația nu se stinge (curba albastră din Fig. 5.9). Sistemul e la limita de stabilitate, deci NU e stabil IMEM."},
+{t:5,q:"Dacă ζ ≥ 1:",o:["polii sunt reali, în semiplanul stâng","răspunsul indicial nu are suprareglare","pentru ζ = 1 polii sunt reali și egali (amortizare critică)","răspunsul e oscilant amortizat, cu depășire mică","polii sunt complex conjugați, pe axa imaginară"],a:[0,1,2],e:"ζ ≥ 1 dă poli reali negativi și un răspuns aperiodic, fără depășire. ζ = 1 e cazul critic (pol dublu). Sistemul se poate scrie ca două elemente de ordinul I în serie."},
+{t:5,q:"Pulsația oscilațiilor amortizate este:",o:["ωₙ√(1 − ζ²)","ωₙ","ζωₙ","ωₙ/√(1 − ζ²)"],a:[0],e:"E partea imaginară a polilor. ζωₙ e partea reală (în modul) și dă viteza de amortizare."},
+{t:5,q:"Ce se întâmplă când ζ scade spre 0 (cu 0 < ζ < 1)?",o:["suprareglarea crește","oscilațiile durează mai mult","răspunsul devine aperiodic","prima creștere devine mai lentă","valoarea de regim staționar se schimbă"],a:[0,1],e:"Un ζ mic dă un vârf mai mare și oscilații care se sting mai greu. Prima creștere e de fapt mai RAPIDĂ, iar valoarea staționară rămâne k. Răspunsul aperiodic apare doar pentru ζ ≥ 1."},
+{t:5,q:"Valoarea ζ ≈ 0,707 este:",o:["un compromis viteză–depășire","limita de stabilitate a sistemului","amortizarea critică (fără depășire)","cazul neamortizat, cu poli pe axa jω"],a:[0],e:"Pentru ζ = 0,707 depășirea e ≈ 4,3%. Amortizarea critică e la ζ = 1, iar limita de stabilitate la ζ = 0."},
+{t:5,q:"Suprareglarea răspunsului indicial (0 < ζ < 1) este:",o:["σ = e^(−πζ/√(1−ζ²))","σ = e^(−πζωₙ/√(1−ζ²))","σ = e^(−ζωₙt)","σ = ζ/√(1−ζ²)"],a:[0],e:"Formula clasică. Pentru ζ = 0,5 dă ≈ 16%, pentru ζ = 0,707 dă ≈ 4,3%. Depinde doar de ζ."},
+{t:5,q:"Circuitul RLC serie cu ieșirea pe condensator are:",o:["G(s) = 1/(LCs² + RCs + 1)","G(s) = 1/(LCs² + RLs + 1)","G(s) = RCs/(LCs² + RCs + 1)","G(s) = 1/(Ls² + Rs + C)"],a:[0],e:"Divizor de impedanțe: (1/sC)/(R + sL + 1/sC). Înmulțind cu sC rezultă 1/(LCs² + RCs + 1)."},
+{t:5,q:"Pentru circuitul RLC serie:",o:["ωₙ = 1/√(LC)","ζ = (R/2)·√(C/L)","ζ = (R/2)·√(L/C)","ωₙ = √(LC)","ζ crește când R crește"],a:[0,1,4],e:"Din s² + (R/L)s + 1/(LC): ωₙ² = 1/(LC) și 2ζωₙ = R/L, deci ζ = (R/2)√(C/L). Rezistența disipă energie, deci mai mult R înseamnă mai multă amortizare."},
+{t:5,q:"RLC serie cu R = 2 Ω, L = 1 H, C = 1 F:",o:["ωₙ = 1 rad/s, ζ = 1","ωₙ = 1 rad/s, ζ = 2","ωₙ = 2 rad/s, ζ = 1","ωₙ = 1 rad/s, ζ = 0,5"],a:[0],e:"ωₙ = 1/√1 = 1; ζ = (2/2)·√(1/1) = 1. Răspunsul e aperiodic critic."},
+{t:5,q:"y″ + 6y′ + 8y = u′ + 4u are funcția de transfer simplificată:",o:["1/(s+2)","1/(s+4)","(s+4)/(s+2)","1/((s+2)(s+4))"],a:[0],e:"(s+4)/((s+2)(s+4)) = 1/(s+2): zeroul −4 se simplifică cu polul −4. Exemplul 3."},
+{t:5,q:"Pentru G(s) = (s+4)/(s²+6s+8), răspunsul indicial tinde la:",o:["0,5","1","4","0,25"],a:[0],e:"h(∞) = G(0) = 4/8 = 0,5 (vezi Fig. 5.7 b). Pentru un sistem stabil, valoarea finală a răspunsului indicial este G(0)."},
+{t:5,q:"Răspunsul la impuls al lui y″ + 4y = u′ + 6u este:",o:["cos 2t + 3 sin 2t","cos 2t + 6 sin 2t","e^(−4t) + 6","sin 2t + 3cos 2t"],a:[0],e:"(s+6)/(s²+4) = s/(s²+4) + 3·2/(s²+4). Polii ±2j sunt pe axa imaginară, deci oscilația e neamortizată (Fig. 5.6)."},
+{t:5,q:"Sistemul x″ + 2x′ − 3x = u(t) este:",o:["instabil, cu polii 1 și −3","stabil, cu polii −1 și 3","stabil, cu polii −1 și −3","la limita de stabilitate (pol în 0)"],a:[0],e:"s² + 2s − 3 = (s − 1)(s + 3), deci polii sunt 1 și −3. Polul pozitiv face răspunsurile să crească exponențial. Se vede și din coeficientul −3 < 0. Problema 1 din 5.4."},
+{t:5,q:"Răspunsul la impuls al lui x″ + 2x′ − 3x = u este:",o:["(1/4)(e^t − e^(−3t))","(1/4)(e^(−t) − e^(3t))","e^t − e^(−3t)","(1/2)(e^t + e^(−3t))"],a:[0],e:"1/((s−1)(s+3)): A = 1/4 (din s = 1), B = −1/4 (din s = −3). Crește nelimitat din cauza termenului e^t."},
+{t:5,q:"Comenzi MATLAB folosite în Tema 5:",o:["tf(num,den)","impulseplot / impulse","stepplot / step","hold (mai multe grafice pe aceeași figură)","residue(num,den)"],a:[0,1,2,3],e:"tf creează funcția de transfer, impulseplot/impulse și stepplot/step desenează răspunsurile, iar hold suprapune graficele (bucla cu z = [0 0.1 … 1.5]). residue e din Tema 3."},
+{t:5,q:"tf([1 6],[1 0 4]) reprezintă:",o:["(s+6)/(s²+4)","(s+6)/(s²+4s)","(s²+6s)/(s+4)","6/(s²+4)"],a:[0],e:"Coeficienții se dau în ordinea puterilor descrescătoare: [1 0 4] = s² + 0·s + 4. Zeroul pentru termenul lipsă e obligatoriu."},
+{t:5,q:"Condiția de realizabilitate fizică pentru G(s) = Q(s)/P(s), cu grad Q = m și grad P = n:",o:["n ≥ m","m > n","n = m obligatoriu","n < m"],a:[0],e:"Gradul numitorului trebuie să fie cel puțin cât al numărătorului; altfel sistemul ar deriva intrarea."},
+{t:5,q:"Un sistem liniar stabil cu intrarea A·sin ωt are în regim permanent:",o:["o ieșire sinusoidală de aceeași pulsație ω","amplitudinea A·|G(jω)|","un defazaj față de intrare","o sinusoidă de pulsație dublă, 2ω","o ieșire constantă, egală cu G(0)·A"],a:[0,1,2],e:"Frecvența rămâne aceeași, amplitudinea se înmulțește cu |G(jω)| și apare un defazaj de arg G(jω). Raportul Aₑ/Aᵢ din problema 3 e exact |G(jω)|."},
+{t:5,q:"Pentru T₁ = k/(Ts+1) cu intrare sinusoidală, la ω mare raportul Aₑ/Aᵢ:",o:["scade","crește","rămâne egal cu k","tinde la infinit"],a:[0],e:"|G(jω)| = k/√(1 + ω²T²), care scade când ω crește. Pentru ω = 100 ieșirea e foarte atenuată."},
+{t:5,q:"Elementul de ordinul II cu ζ mic (ex. 0,1), la ω ≈ ωₙ:",o:["Aₑ/Aᵢ are un vârf (rezonanță)","Aₑ/Aᵢ e minim (antirezonanță)","Aₑ/Aᵢ = 0 (ieșirea se anulează)","Aₑ/Aᵢ = k, independent de ζ"],a:[0],e:"La ω = ωₙ, |G| = k/(2ζ). Pentru ζ = 0,1 rezultă 5k, deci ieșirea e de 5 ori mai mare. Rezonanța apare pentru ζ < 0,707."},
+{t:5,q:"Pentru t > 0, funcția pondere g(t) satisface ecuația:",o:["aₙg⁽ⁿ⁾ + … + a₁g′ + a₀g = 0","aₙg⁽ⁿ⁾ + … + a₁g′ + a₀g = 1","aₙg⁽ⁿ⁾ + … + a₁g′ + a₀g = b₀","aₙg⁽ⁿ⁾ + … + a₁g′ + a₀g = u(t)"],a:[0],e:"Relația 5.7: după impuls intrarea e zero, deci ecuația e omogenă. Răspunsul indicial satisface în schimb ecuația cu termenul b₀ (5.15)."},
+{t:5,q:"Răspunsul la o intrare oarecare u(t), dacă se cunoaște g(t), se obține prin:",o:["y(t) = ∫ g(τ)u(t−τ)dτ","y(t) = g(t)·u(t)","y(t) = g(t) + u(t)","y(t) = ∫ g(τ)dτ · ∫ u(τ)dτ"],a:[0],e:"Relația 5.2. Convoluția în timp corespunde produsului Y(s) = G(s)U(s) în Laplace."},
+// ---------- TEMA 6 ----------
+{t:6,q:"Un sistem este stabil IMEM dacă și numai dacă:",o:["toți polii au Re < 0","toate zerourile au Re < 0","toți polii au Re ≤ 0","cel puțin un pol are Re < 0"],a:[0],e:"IMEM = intrare mărginită, ieșire mărginită. Contează doar POLII (rădăcinile lui P(s)), care trebuie să aibă toți partea reală strict negativă. Zerourile nu contează."},
+{t:6,q:"Un polinom hurwitzian:",o:["are toate rădăcinile cu Re < 0","are toți coeficienții strict pozitivi","are toate rădăcinile reale și negative","are toate rădăcinile pe axa imaginară"],a:[0],e:"Definiția din 6.1: sistemul e stabil IMEM ⇔ P(s) e hurwitzian. Coeficienții pozitivi sunt doar o condiție necesară."},
+{t:6,q:"Faptul că toți coeficienții polinomului caracteristic sunt strict pozitivi este:",o:["doar necesară (la grad ≥ 3)","suficientă, dar nu necesară","nici necesară, nici suficientă","necesară și suficientă la orice grad"],a:[0],e:"Dacă un coeficient e ≤ 0 sau lipsește, sistemul sigur nu e stabil. Dacă toți sunt pozitivi, la grad ≥ 3 tot trebuie verificat cu Hurwitz sau Routh: s⁴+2s³+2s²+3s+1 are toți coeficienții pozitivi și e totuși instabil."},
+{t:6,q:"Polinomul s³ + 2s + 5 (fără termen în s²):",o:["nu e hurwitzian (un coeficient e 0)","e hurwitzian","trebuie verificat neapărat cu Routh","e hurwitzian, pentru că 2·5 > 0"],a:[0],e:"Un coeficient lipsă înseamnă zero, ceea ce încalcă condiția necesară. Concluzia e imediată, fără alte calcule."},
+{t:6,q:"Pentru P(s) = sⁿ + α₁sⁿ⁻¹ + … + αₙ, primii determinanți Hurwitz sunt:",o:["det H₁ = α₁, det H₂ = α₁α₂ − α₃","det H₁ = 1, det H₂ = α₁α₂","det H₁ = α₁, det H₂ = α₁α₃ − α₂","det H₁ = αₙ, det H₂ = α₂ − α₁"],a:[0],e:"Prima linie a matricei e α₁ 1 0 …, a doua α₃ α₂ α₁ 1 …, deci H₂ = α₁α₂ − α₃."},
+{t:6,q:"Ultimul determinant Hurwitz se calculează rapid cu:",o:["det Hₙ = αₙ · det Hₙ₋₁","det Hₙ = α₁ · det Hₙ₋₁","det Hₙ = det Hₙ₋₁ − αₙ","det Hₙ = αₙ"],a:[0],e:"Ultima coloană are doar αₙ. Dacă det Hₙ₋₁ > 0 și αₙ > 0, ultimul determinant e automat pozitiv."},
+{t:6,q:"Condiția de stabilitate după criteriul Hurwitz este:",o:["toți determinanții H₁ … Hₙ > 0","doar det Hₙ > 0 este suficient","cel puțin un determinant pozitiv","determinanții alternează ca semn"],a:[0],e:"Toți, de la H₁ la Hₙ, trebuie să fie > 0. Dacă unul e ≤ 0, sistemul e instabil (sau la limită, dacă e 0)."},
+{t:6,q:"Polinomul s³ + a₁s² + a₂s + a₃ este hurwitzian dacă și numai dacă:",o:["toți aᵢ > 0 și a₁a₂ > a₃","toți aᵢ > 0 și a₁a₃ > a₂","toți aᵢ > 0 (atât e suficient)","doar a₁a₂ > a₃, oricare semn"],a:[0],e:"Regula rapidă pentru gradul 3: coeficienți pozitivi, iar produsul celor din mijloc mai mare decât produsul celor de la capete (a₁·a₂ > 1·a₃). E cea mai utilă formulă pentru test."},
+{t:6,q:"G(s) = (s+1)/(s³ + 2s² + 3s + 1) este:",o:["stabil IMEM","instabil IMEM","la limita de stabilitate","nu se poate decide fără MATLAB"],a:[0],e:"Coeficienții sunt pozitivi și 2·3 = 6 > 1, deci e stabil. Problema 1a)."},
+{t:6,q:"Exemplul G(s) = (s+1)/(s⁴ + 2s³ + 2s² + 3s + 1) e instabil pentru că:",o:["det H₃ = −1 < 0","det H₂ < 0","un coeficient e negativ","numărătorul are rădăcina −1"],a:[0],e:"H₁ = 2, H₂ = 4 − 3 = 1, H₃ = 12 − 13 = −1. Toți coeficienții sunt pozitivi și totuși sistemul e instabil."},
+{t:6,q:"Numitorul s⁴ + s³ + 3s² + s + 3 (problema 1d) dă un sistem:",o:["instabil (det H₃ = −1)","stabil","la limita de stabilitate","stabil doar dacă numărătorul e 1"],a:[0],e:"α = (1, 3, 1, 3). H₂ = 3 − 1 = 2. La gradul 4, H₃ = α₁α₂α₃ − α₃² − α₁²α₄ = 3 − 1 − 3 = −1 < 0."},
+{t:6,q:"Numitorul s⁴ + 3s³ + 3s² + s + 2 (problema 1e) dă un sistem:",o:["instabil (det H₃ = −10)","stabil","la limita de stabilitate","stabil, pentru că toți coeficienții sunt pozitivi"],a:[0],e:"α = (3, 3, 1, 2). H₂ = 9 − 1 = 8. H₃ = 9 − 1 − 18 = −10 < 0."},
+{t:6,q:"Pentru s⁴ + α₁s³ + α₂s² + α₃s + α₄, det H₃ este:",o:["α₁α₂α₃ − α₃² − α₁²α₄","α₁α₂α₃ − α₁² − α₃²α₄","α₁α₂α₃ − α₃² + α₁²α₄","α₄(α₁α₂ − α₃)"],a:[0],e:"Din |α₁ 1 0; α₃ α₂ α₁; 0 α₄ α₃| rezultă α₃(α₁α₂ − α₃) − α₁²α₄. Formula α₄(α₁α₂ − α₃) e pentru det H₃ la gradul 3."},
+{t:6,q:"Criteriul Routh: sistemul e stabil dacă:",o:["prima coloană e strict pozitivă","toate elementele schemei sunt > 0","prima linie are toate elementele > 0","ultima linie a schemei este nulă"],a:[0],e:"Se verifică doar prima coloană. Numărul de schimbări de semn de pe ea = numărul polilor din semiplanul drept."},
+{t:6,q:"În schema Routh, numărul schimbărilor de semn pe prima coloană este egal cu:",o:["numărul polilor din semiplanul drept","numărul zerourilor din semiplanul drept","numărul polilor din semiplanul stâng","gradul polinomului minus unu"],a:[0],e:"De exemplu, la s⁵+2s⁴+3s³+s²+2s+4 prima coloană e 1, 2, 2.5, 1, −10, 4: două schimbări de semn, deci 2 poli în dreapta."},
+{t:6,q:"Primele două linii Routh pentru s⁵ + 2s⁴ + 3s³ + s² + 2s + 4 sunt:",o:["1 3 2 / 2 1 4","1 2 3 / 1 2 4","2 3 2 / 1 1 4","1 3 1 / 2 2 4"],a:[0],e:"Linia 1: coeficientul lui sⁿ și cei cu indice par (1, α₂, α₄) = 1, 3, 2. Linia 2: cei cu indice impar (α₁, α₃, α₅) = 2, 1, 4."},
+{t:6,q:"Numitorul s⁵ + 2s⁴ + 3s³ + s² + 2s + 4 (problema 1b) dă un sistem:",o:["instabil","stabil","la limita de stabilitate","stabil pentru orice numărător"],a:[0],e:"Prima coloană Routh: 1; 2; (2·3 − 1·1)/2 = 2,5; (2,5·1 − 0)/2,5 = 1; (1·0 − 2,5·4)/1 = −10; 4. Apare un element negativ, deci e instabil, cu 2 poli în dreapta."},
+{t:6,q:"Care sisteme de la problema 1 (Tema 6) sunt STABILE IMEM?",o:["a) (s+1)/(s³+2s²+3s+1)","b) 1/(s⁵+2s⁴+3s³+s²+2s+4)","d) 1/(s⁴+s³+3s²+s+3)","e) (s+3)/(s⁴+3s³+3s²+s+2)","f) 1/(s⁶+s⁵+2s⁴+s³+s²+2s+1)"],a:[0],m:1,e:"Doar a) (2·3 > 1). La b) Routh dă −10, la d) det H₃ = −1, la e) det H₃ = −10, iar la f) Routh dă −1,5 pe prima coloană. Și c) e instabil (−1/3 pe prima coloană). Atenție: la o întrebare cu variante multiple poate fi corectă și o singură variantă."},
+{t:6,q:"Domeniul de stabilitate pentru 1/(s³ + 3s² + (a+1)s + 4):",o:["a > 1/3","a > −1","a < 1/3","a ∈ (−1, 1/3)"],a:[0],e:"Din coeficienți: a > −1. Din Hurwitz: 3(a+1) > 4 ⇒ a > 1/3. Intersecția dă a > 1/3."},
+{t:6,q:"Domeniul de stabilitate pentru (m+1)/(s³ + 3s² + 3s + m + 1):",o:["m ∈ (−1, 8)","m ∈ (0, 8)","m ∈ (−1, 9)","m ∈ (−8, 1)"],a:[0],e:"m + 1 > 0 ⇒ m > −1. 3·3 > m + 1 ⇒ m < 8. În laborator unele minusuri lipsesc la tipar („9 m 1 = 8 m” înseamnă 9 − m − 1 = 8 − m)."},
+{t:6,q:"Domeniul de stabilitate pentru 3b/(s³ + s² + 2s + 3b) (problema 2e):",o:["0 < b < 2/3","0 < b < 2","b > 2/3","−2/3 < b < 2/3"],a:[0],e:"3b > 0 ⇒ b > 0. 1·2 > 3b ⇒ b < 2/3."},
+{t:6,q:"Domeniul de stabilitate pentru (s+a)/(s³ + as² + 3s + 2a) (problema 2f):",o:["a > 0","a > 2/3","0 < a < 3","orice a"],a:[0],e:"Coeficienții pozitivi cer a > 0. Hurwitz: 3a > 2a ⇔ a > 0, deci condiția e a > 0. Numărătorul s + a nu contează."},
+{t:6,q:"Domeniul de stabilitate pentru (−ms + m)/(s³ + 3s² + (2−m)s + m) (problema 2d):",o:["0 < m < 3/2","0 < m < 2","−3/2 < m < 0","1 < m < 3/2"],a:[0],e:"m > 0; 2 − m > 0 ⇒ m < 2; Hurwitz: 3(2 − m) > m ⇒ m < 1,5. Intersecția dă (0; 1,5)."},
+{t:6,q:"Domeniul de stabilitate pentru numitorul s³ + 2s² + (2k+4)s − 2k + 3 (problema 2c):",o:["−5/6 < k < 3/2","−2 < k < 3/2","−5/6 < k < 2","−3/2 < k < 5/6"],a:[0],e:"3 − 2k > 0 ⇒ k < 1,5; 2k + 4 > 0 ⇒ k > −2; Hurwitz: 2(2k+4) > 3 − 2k ⇒ k > −5/6. Intersecția: (−5/6; 3/2)."},
+{t:6,q:"Domeniul de stabilitate pentru s⁴ + s³ + 3s² + 2s + b (problema 2b):",o:["0 < b < 2","b > 0","b < 2","0 < b < 1"],a:[0],e:"α = (1, 3, 2, b). H₂ = 3 − 2 = 1. H₃ = 6 − 4 − b = 2 − b > 0 ⇒ b < 2. H₄ = b·H₃ > 0 ⇒ b > 0."},
+{t:6,q:"Domeniul de stabilitate pentru s⁴ + s³ + (k+2)s² + 2ks + 1 (problema 2a):",o:["1 − √2/2 < k < 1 + √2/2","0 < k < 2 (din H₂ și α₃)","k > 0, fără limită superioară","√2/2 < k < 2 − √2/2"],a:[0],e:"α = (1, k+2, 2k, 1). H₂ = 2 − k > 0 ⇒ k < 2. H₃ = 2k(k+2) − 4k² − 1 = −2k² + 4k − 1 > 0 ⇒ k ∈ (1 − √2/2; 1 + √2/2). Intervalul respectă și k > 0, și k < 2."},
+{t:6,q:"Bucla k/(s²+s+3) cu reacția negativă 3/(s+2) (problema 2g) e stabilă pentru:",o:["−2 < k < 3","0 < k < 3","−2 < k < 15","−3 < k < 2"],a:[0],e:"Polinomul caracteristic e (s²+s+3)(s+2) + 3k = s³ + 3s² + 5s + 6 + 3k. Rezultă 6 + 3k > 0 ⇒ k > −2 și 3·5 > 6 + 3k ⇒ k < 3."},
+{t:6,q:"Momentul în care sistemul devine pentru prima dată instabil e descris de:",o:["αₙ = 0 sau det Hₙ₋₁ = 0","det H₁ = 0 sau α₁ = 0","toți determinanții Hᵢ = 0","α₁ = αₙ și det Hₙ = 1"],a:[0],e:"Frontiera domeniului de stabilitate: αₙ = 0 (un pol în origine) sau det Hₙ₋₁ = 0 (o pereche de poli ±jω pe axa imaginară)."},
+{t:6,q:"Dacă coeficientul lui sⁿ (α₀) e diferit de 1:",o:["împarți P(s) la α₀","sistemul e automat instabil","criteriile nu se mai pot aplica","se ignoră α₀ și se continuă"],a:[0],e:"Laboratorul dă ambele variante: normalizezi polinomul sau lucrezi direct cu α₀ în matricea Hurwitz sau în schema Routh."},
+{t:6,q:"Care afirmații despre stabilitatea IMEM sunt ADEVĂRATE?",o:["Zerourile nu influențează stabilitatea","Un pol în s = 0 face ca sistemul să nu fie stabil IMEM","Un coeficient negativ în numitor ⇒ instabil","La grad 2, coeficienții pozitivi garantează stabilitatea","Un coeficient negativ în NUMĂRĂTOR ⇒ instabil"],a:[0,1,2,3],e:"Stabilitatea ține doar de numitor. Un pol în 0 (integrator) e la limită: o treaptă la intrare dă o rampă nemărginită. La grad 2, s² + as + b e stabil ⇔ a, b > 0. Numărătorul (−ms + m, s − 1 etc.) nu contează."},
+{t:6,q:"Pentru polinomul de grad 2 s² + as + b, condiția de stabilitate este:",o:["a > 0 și b > 0","a > 0 și a² > 4b","a > b > 0, strict","b > 0, a oarecare"],a:[0],e:"La gradul 2, coeficienții pozitivi sunt condiție necesară ȘI suficientă. a² > 4b decide doar dacă polii sunt reali sau complecși."},
+{t:6,q:"Pentru grad mai mare decât 4, laboratorul recomandă:",o:["criteriul Routh","doar criteriul Hurwitz","calculul rădăcinilor de mână","teorema valorii finale"],a:[0],e:"Determinanții Hurwitz de ordin mare se calculează greu, pe când Routh merge linie cu linie. În MATLAB poți folosi și roots(den) sau scriptul stabilitate.m."}
+];
+const cnt={};Q.forEach(q=>{cnt[q.t]=(cnt[q.t]||0)+1;q.id=q.t+'-'+cnt[q.t]});
+const byId=Object.fromEntries(Q.map(q=>[q.id,q]));
+const multi=q=>q.a.length>1||q.m===1;
+
+const KEY='ts-grile-v1';
+let S={st:{},wr:[],tests:[]};
+try{const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+function record(q,ok){const s=S.st[q.id]||(S.st[q.id]={c:0,w:0});ok?s.c++:s.w++;const w=new Set(S.wr);ok?w.delete(q.id):w.add(q.id);S.wr=[...w];save()}
+
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const item=q=>({q,p:shuf(q.o.map((_,i)=>i))});
+function score(q,sel){const A=new Set(q.a);if(!multi(q))return sel.size===1&&A.has([...sel][0])?1:0;const nc=A.size,nw=q.o.length-nc;let f=0;sel.forEach(i=>{f+=A.has(i)?1/nc:-1/(nw||1)});return Math.max(0,Math.min(1,Math.round(f*1000)/1000))}
+
+function card(it,sel,rev,num,tot){
+ const q=it.q,m=multi(q);
+ const ops=it.p.map(i=>{const on=sel.has(i),c=q.a.includes(i);let cl='opt'+(on?' on':'');if(rev){if(c)cl+=' ok';else if(on)cl+=' bad'}
+  return `<button class="${cl}" data-act="pick" data-i="${i}"${rev?' disabled':''}><span class="mk${m?' sq':''}"></span><span>${q.o[i]}</span>${rev&&c?'<em>corect</em>':''}${rev&&on&&!c?'<em>greșit</em>':''}</button>`}).join('');
+ return `<div class="qhead"><span class="tag">Tema ${q.t} · ${TN[q.t]}</span><span>${num} / ${tot}</span></div><p class="qt">${q.q}</p><p class="hint">${m?'Răspuns multiplu: alege toate variantele corecte':'Alege un singur răspuns'}</p><div class="opts">${ops}</div>${rev?expl(q,sel):''}`;
+}
+function expl(q,sel){const f=score(q,sel);const c=f===1?'good':f>0?'part':'nope';const t=f===1?'Corect!':f>0?`Parțial corect (${Math.round(f*100)}%)`:(sel.size?'Greșit':'Fără răspuns');
+ return `<div class="ex ${c}"><b>${t}</b><p><strong>Răspuns corect:</strong> ${q.a.map(i=>q.o[i]).join(' · ')}</p><p>${q.e}</p></div>`}
+
+const app=document.getElementById('app');
+let view='acasa';
+// ---- practice state
+let P=null,Pf={t:'all',k:'all'};
+// ---- test state
+let T=null,timerId=null;
+
+function themeStats(t){const qs=Q.filter(q=>q.t===t);let seen=0,c=0,w=0;qs.forEach(q=>{const s=S.st[q.id];if(s){seen++;c+=s.c;w+=s.w}});return{tot:qs.length,seen,acc:c+w?Math.round(100*c/(c+w)):null}}
+
+function vHome(){
+ const rows=[3,4,5,6].map(t=>{const s=themeStats(t);return `<div class="stat"><b>Tema ${t}</b><div class="bar"><i style="width:${Math.round(100*s.seen/s.tot)}%"></i></div><span>${s.seen}/${s.tot}</span></div><div class="mut" style="margin:-6px 0 4px 6.2em;font-size:13px">${TN[t]}${s.acc!==null?` · ${s.acc}% corecte`:''}</div>`}).join('');
+ const last=S.tests.slice(-3).reverse().map(x=>`<li>${x.d}: nota <b>${x.n}</b> / 10</li>`).join('');
+ return `<h2>Pregătire pentru testul de joi</h2>
+ <p class="mut">${Q.length} grile din Temele 3–6, fiecare cu explicație. Progresul se salvează pe telefonul tău.</p>
+ <div class="row"><a class="btn pri" href="#test">Simulare test (20 de grile)</a><a class="btn lime" href="#exersare">Exersează pe teme</a></div>
+ <div class="row"><a class="btn" href="#fise">Fișe de recapitulare</a><a class="btn" href="#greseli">Greșelile mele (${S.wr.length})</a></div>
+ <div class="panel"><h3 style="margin-top:0">Progresul tău</h3>${rows}${last?`<h3>Ultimele teste</h3><ul style="margin:0;padding-left:20px">${last}</ul>`:''}</div>
+ <div class="panel"><h3 style="margin-top:0">Plan rapid, dacă ai puțin timp</h3>
+ <ol class="steps">
+ <li><b>Citește o fișă</b> (10–15 min pe temă). Începe cu Tema 6 și Tema 4: au cele mai multe grile „de reținut o regulă”.</li>
+ <li><b>Exersează tema respectivă</b> imediat după fișă și citește explicația chiar și când ai nimerit.</li>
+ <li><b>Refă greșelile</b> din tab-ul Greșeli până rămân 0. O întrebare dispare din listă când o nimerești.</li>
+ <li><b>Fă 2–3 simulări de test</b> (20 de grile amestecate, cu variante multiple, ca pe Moodle).</li>
+ <li><b>Seara dinainte:</b> doar fișa „Strategie” și greșelile rămase.</li>
+ </ol></div>`;
+}
+
+function vPractice(){
+ if(!P){
+  const chip=(k,v,l)=>`<button class="chip${Pf[k]===v?' on':''}" data-act="pf" data-k="${k}" data-v="${v}">${l}</button>`;
+  const n=pool().length;
+  return `<h2>Exersează</h2><p class="mut">Primești feedback după fiecare grilă: ce e corect, ce e greșit și de ce.</p>
+  <div class="panel"><b>Tema</b><div class="chips">${chip('t','all','Toate')}${[3,4,5,6].map(t=>chip('t',String(t),`T${t} · ${TN[t]}`)).join('')}</div>
+  <b>Tip de grilă</b><div class="chips">${chip('k','all','Toate')}${chip('k','multi','Doar răspuns multiplu')}${chip('k','new','Doar nelucrate')}</div>
+  <p class="mut">${n} grile selectate, în ordine aleatoare.</p>
+  <button class="btn pri" data-act="pstart"${n?'':' disabled'} style="width:100%">Începe</button></div>`;
+ }
+ if(P.i>=P.list.length){const pc=Math.round(100*P.sum/P.list.length);
+  return `<h2>Gata!</h2><div class="panel"><div class="big">${pc}%</div><p>${P.ok} corecte din ${P.list.length}${P.sum>P.ok?' (plus punctaje parțiale)':''}.</p>
+  <div class="row"><button class="btn pri" data-act="pagain">Încă o rundă</button><a class="btn" href="#greseli">Vezi greșelile (${S.wr.length})</a></div></div>`}
+ const it=P.list[P.i];
+ return `<div class="row" style="margin-top:0;align-items:center"><button class="chip" data-act="pquit">← Alt set</button><span class="mut" style="margin-left:auto">${P.ok} corecte până acum</span></div>
+ <div class="bar" style="margin-bottom:14px"><i style="width:${100*P.i/P.list.length}%"></i></div>
+ <div class="panel">${card(it,P.sel,P.rev,P.i+1,P.list.length)}
+ <div class="row">${P.rev?`<button class="btn pri" data-act="pnext">${P.i+1<P.list.length?'Următoarea →':'Vezi rezultatul'}</button>`:`<button class="btn pri" data-act="pcheck"${P.sel.size?'':' disabled'}>Verifică</button><button class="btn" data-act="pskip">Arată răspunsul</button>`}</div></div>`;
+}
+function pool(src){let qs=src||Q;if(!src){if(Pf.t!=='all')qs=qs.filter(q=>q.t===+Pf.t);if(Pf.k==='multi')qs=qs.filter(multi);if(Pf.k==='new')qs=qs.filter(q=>!S.st[q.id])}return qs}
+function startPractice(qs){P={list:shuf(qs).map(item),i:0,sel:new Set,rev:false,ok:0,sum:0};}
+
+function vTest(){
+ if(!T){const best=S.tests.length?Math.max(...S.tests.map(x=>x.n)):null;
+  return `<h2>Simulare test</h2><p class="mut">20 de grile amestecate (5 din fiecare temă), cu un singur răspuns sau cu răspunsuri multiple, ca pe Moodle. Răspunsurile și explicațiile apar abia la final.</p>
+  <div class="panel"><ul style="margin:0 0 12px;padding-left:20px"><li>Cronometru orientativ de 30 de minute (nu te oprește).</li><li>Poți sări între întrebări și reveni.</li><li>La răspuns multiplu se acordă punctaj parțial: fiecare variantă greșită bifată scade din punctaj, ca pe Moodle.</li></ul>
+  ${best!==null?`<p class="mut">Cea mai bună notă de până acum: <b>${best}</b>.</p>`:''}
+  <button class="btn pri" data-act="tstart" style="width:100%">Începe testul</button></div>`}
+ if(T.fin)return vResult();
+ const it=T.items[T.cur],sel=T.ans[T.cur],answered=T.ans.filter(a=>a.size).length;
+ const nav=T.items.map((_,i)=>`<button class="${T.ans[i].size?'ans':''}${i===T.cur?' cur':''}" data-act="tgo" data-i="${i}" aria-label="Întrebarea ${i+1}">${i+1}</button>`).join('');
+ return `<div class="row" style="margin-top:0;align-items:center;justify-content:space-between"><span class="mut">${answered} / 20 răspunse</span><span class="timer" id="tm"></span></div>
+ <div class="grid">${nav}</div>
+ <div class="panel">${card(it,sel,false,T.cur+1,20)}
+ <div class="row"><button class="btn" data-act="tprev"${T.cur?'':' disabled'}>← Înapoi</button>${T.cur<19?'<button class="btn pri" data-act="tnext">Următoarea →</button>':'<button class="btn pri" data-act="tend">Finalizează</button>'}</div></div>
+ ${T.ask?`<div class="panel confirm"><b>Trimiți testul?</b><p>${20-answered?`Ai ${20-answered} întrebări fără răspuns.`:'Ai răspuns la toate.'}</p><div class="row"><button class="btn pri" data-act="tsubmit">Da, trimite</button><button class="btn" data-act="tcancel">Mai lucrez</button></div></div>`:`<button class="btn" data-act="tend" style="width:100%">Finalizează testul</button>`}`;
+}
+function vResult(){
+ const sc=T.items.map((it,i)=>score(it.q,T.ans[i]));const tot=sc.reduce((a,b)=>a+b,0);const n=Math.round(tot/2*100)/100;
+ const per=[3,4,5,6].map(t=>{const ix=T.items.map((it,i)=>i).filter(i=>T.items[i].q.t===t);const s=ix.reduce((a,i)=>a+sc[i],0);return `<div class="stat"><b>Tema ${t}</b><div class="bar"><i style="width:${ix.length?100*s/ix.length:0}%"></i></div><span>${Math.round(s*10)/10}/${ix.length}</span></div>`}).join('');
+ const grid=T.items.map((_,i)=>`<button class="${sc[i]===1?'r1':sc[i]>0?'rp':'r0'}" data-act="tjump" data-i="${i}">${i+1}</button>`).join('');
+ const rv=T.items.map((it,i)=>`<details class="rv" id="rv${i}"${sc[i]<1?' open':''}><summary><span class="dot" style="background:var(${sc[i]===1?'--ok':sc[i]>0?'--part':'--bad'})"></span><span>${i+1}. ${it.q.q}</span></summary><div class="in">${card(it,T.ans[i],true,i+1,20)}</div></details>`).join('');
+ const mins=Math.floor(T.dur/60),secs=T.dur%60;
+ return `<h2>Rezultat</h2><div class="panel"><div class="mut">Nota estimată</div><div class="big">${n.toFixed(2)}</div><p>${Math.round(tot*100)/100} puncte din 20 · timp ${mins}:${String(secs).padStart(2,'0')}</p>${per}
+ <div class="row"><button class="btn pri" data-act="tnew">Test nou</button><button class="btn lime" data-act="tredo"${sc.some(x=>x<1)?'':' disabled'}>Exersează ce ai greșit</button></div></div>
+ <h3>Răspunsurile tale</h3><p class="mut">Verde = corect, galben = parțial, roșu = greșit. Cele greșite sunt deschise.</p><div class="grid">${grid}</div>${rv}`;
+}
+function startTest(){const it=[];[3,4,5,6].forEach(t=>it.push(...shuf(Q.filter(q=>q.t===t)).slice(0,5)));T={items:shuf(it).map(item),ans:Array.from({length:20},()=>new Set),cur:0,start:Date.now(),fin:false,ask:false}}
+function submitTest(){T.fin=true;T.ask=false;T.dur=Math.round((Date.now()-T.start)/1000);let tot=0;T.items.forEach((it,i)=>{const f=score(it.q,T.ans[i]);tot+=f;record(it.q,f===1)});const d=new Date();S.tests.push({d:`${d.getDate()}.${d.getMonth()+1} ${d.getHours()}:${String(d.getMinutes()).padStart(2,'0')}`,n:Math.round(tot/2*100)/100});S.tests=S.tests.slice(-20);save()}
+
+function vWrong(){
+ const qs=S.wr.map(id=>byId[id]).filter(Boolean);
+ const by=[3,4,5,6].map(t=>({t,n:qs.filter(q=>q.t===t).length}));
+ return `<h2>Greșelile mele</h2><p class="mut">Aici ajung grilele greșite la exersare sau la test. Când nimerești o grilă, ea dispare din listă.</p>
+ <div class="panel"><div class="big">${qs.length}</div><p>grile de refăcut${qs.length?': '+by.filter(x=>x.n).map(x=>`T${x.t}: ${x.n}`).join(' · '):''}</p>
+ <div class="row"><button class="btn pri" data-act="wstart"${qs.length?'':' disabled'}>Refă-le acum</button></div></div>
+ ${qs.length?`<h3>Lista</h3>${qs.map(q=>`<details class="rv"><summary><span class="dot" style="background:var(--bad)"></span><span>${q.q}</span></summary><div class="in"><p><strong>Corect:</strong> ${q.a.map(i=>q.o[i]).join(' · ')}</p><p class="mut">${q.e}</p></div></details>`).join('')}`:'<p class="mut">Nicio greșeală salvată încă. Fă un test sau o rundă de exersare.</p>'}
+ <div class="panel"><b>Resetare</b><p class="mut">Șterge tot progresul de pe acest telefon.</p>${RA?`<div class="row"><button class="btn" data-act="reset2" style="border-color:var(--bad);color:var(--bad)">Da, șterge tot</button><button class="btn" data-act="reset0">Nu</button></div>`:'<button class="btn" data-act="reset1">Șterge progresul</button>'}</div>`;
+}
+
+const F={
+'3':`<h3>Ideea</h3><p>Transformata Laplace transformă ecuațiile diferențiale în ecuații algebrice. F(s) = ∫₀^∞ f(t)e^(−st)dt, cu s = σ + jω.</p>
+<h3>Tabelul pe care trebuie să-l știi</h3><div class="scroll"><table><tr><th>f(t)</th><th>F(s)</th></tr>
+<tr><td>δ(t)</td><td>1</td></tr><tr><td>u(t) sau 1</td><td>1/s</td></tr><tr><td>t</td><td>1/s²</td></tr><tr><td>tⁿ</td><td>n!/sⁿ⁺¹</td></tr>
+<tr><td>e^(−at)</td><td>1/(s+a)</td></tr><tr><td>t·e^(−at)</td><td>1/(s+a)²</td></tr><tr><td>1 − e^(−at)</td><td>a/(s(s+a))</td></tr>
+<tr><td>sin ωt</td><td>ω/(s²+ω²)</td></tr><tr><td>cos ωt</td><td>s/(s²+ω²)</td></tr>
+<tr><td>e^(−at) sin ωt</td><td>ω/((s+a)²+ω²)</td></tr><tr><td>e^(−at) cos ωt</td><td>(s+a)/((s+a)²+ω²)</td></tr>
+<tr><td>u(t−τ)</td><td>e^(−τs)/s</td></tr><tr><td>(1/a²)(1 − cos at)</td><td>1/(s(s²+a²))</td></tr></table></div>
+<h3>Proprietăți</h3><ul>
+<li><b>Liniaritate:</b> αf + βg → αF + βG</li>
+<li><b>Derivare:</b> f′ → sF − f(0); f″ → s²F − s·f(0) − f′(0)</li>
+<li><b>Integrare:</b> ∫₀ᵗ f → F(s)/s</li>
+<li><b>Întârziere:</b> f(t−τ) → e^(−sτ)F(s)</li>
+<li><b>Deplasare:</b> e^(−at)f(t) → F(s+a), adică s se înlocuiește cu s+a peste tot</li>
+<li><b>Asemănare:</b> f(at) → (1/a)F(s/a)</li>
+<li><b>Convoluție:</b> f * g → F·G</li>
+<li><b>Valoare inițială:</b> f(0₊) = lim s→∞ sF(s)</li>
+<li><b>Valoare finală:</b> f(∞) = lim s→0 sF(s) (doar dacă limita există)</li></ul>
+<h3>Rețeta pentru inversă (fracții simple)</h3><ol>
+<li>Factorizezi numitorul: s²+5s+4 = (s+1)(s+4).</li>
+<li>Pentru fiecare pol simplu p: coeficientul = (s−p)F(s) calculat în s = p. Practic „acoperi” factorul și pui s = p.</li>
+<li>Pentru poli complecși completezi pătratul: s²+2s+5 = (s+1)²+4, iar numărătorul îl scrii ca c(s+1) + d.</li>
+<li>Citești fiecare termen din tabel.</li></ol>
+<div class="tip"><b>Verificare rapidă:</b> pune t = 0 în rezultat și compară cu lim s→∞ sF(s). Dacă nu dau la fel, ai greșit un coeficient.</div>
+<h3>MATLAB</h3><pre>syms s t
+laplace(sin(2*t))      % 2/(s^2+4)
+ilaplace(3/(s+9))      % 3*exp(-9*t)
+[r,p,k] = residue(num,den)  % r=reziduuri, p=poli, k=termen liber</pre>
+<div class="warn"><b>Capcane:</b> constanta 1 se transformă în 1/s, nu în 1; la sin ai ω la numărător, la cos ai s; pentru 6/(s²+4) originalul e 3 sin 2t, nu 6 sin 2t; e^(−3t) dă 1/(s+3), cu plus.</div>`,
+'4':`<h3>Cele trei conexiuni</h3><div class="scroll"><table><tr><th>Conexiune</th><th>Echivalent</th></tr>
+<tr><td>Serie</td><td>G₁·G₂·…·Gₙ (produs)</td></tr><tr><td>Paralel</td><td>±G₁ ± G₂ ± … (sumă cu semnele sumatorului)</td></tr>
+<tr><td>Reacție negativă</td><td>G₁ / (1 + G₁G₂)</td></tr><tr><td>Reacție pozitivă</td><td>G₁ / (1 − G₁G₂)</td></tr>
+<tr><td>Reacție unitară negativă</td><td>G/(1+G): numitor nou = numitor + numărător</td></tr></table></div>
+<div class="tip"><b>Regula reacției:</b> calea directă / (1 ± bucla deschisă). Semnul din numitor e opus semnului reacției. Bucla deschisă = produsul tuturor blocurilor de pe buclă.</div>
+<h3>Reguli de mutare (4°–8°)</h3><div class="scroll"><table><tr><th>Ce muți</th><th>Ce adaugi</th></tr>
+<tr><td>Sumator: intrare → ieșire bloc</td><td>G pe semnalul U₂</td></tr><tr><td>Sumator: ieșire → intrare bloc</td><td>1/G pe U₂</td></tr>
+<tr><td>Ramificație: intrare → ieșire bloc</td><td>1/G pe ramură</td></tr><tr><td>Ramificație: ieșire → intrare bloc</td><td>G pe ramură</td></tr>
+<tr><td>Două sumatoare alăturate</td><td>nimic, le poți comuta</td></tr></table></div>
+<p><b>Ca să ții minte:</b> când muți în sensul semnalului, sumatorul ia G și ramificația ia 1/G; contra sensului, invers.</p>
+<h3>Cum transfigurezi o schemă</h3><ol><li>Pornești din interior spre exterior.</li><li>Reduci serii, paralele și bucle elementare.</li><li>Unde buclele se încrucișează, muți un sumator sau o ramificație (cu compensare) până se separă.</li><li>Comuți sumatoarele dacă e nevoie, apoi reduci din nou.</li></ol>
+<h3>Motorul de curent continuu</h3><ul><li>u = Ri + L·di/dt + e; e = k₁ω; J·dω/dt = m_m − m_f − m; m_m = k₂i; m_f = k₃ω</li>
+<li>Blocuri: 1/(Ls+R) (ordinul I), k₂, 1/(Js) (integrator), reacțiile k₃ (frecare) și k₁ (t.c.e.m.), ambele negative</li>
+<li>Ω(s) = G₀(s)U(s) − G₀ₘ(s)M(s)</li>
+<li>G₀ = k₂ / [LJs² + (RJ + Lk₃)s + Rk₃ + k₁k₂]</li><li>G₀ₘ = (Ls+R) / [același numitor]</li></ul>
+<div class="warn">În laborator numitorul e tipărit cu „(L+J)s²”. Corect este LJ·s², pentru că (Ls)(Js) = LJs².</div>
+<h3>MATLAB</h3><pre>[n,d] = parallel(n1,d1,n2,d2)
+[n,d] = series(n1,d1,n2,d2)
+[n,d] = feedback(n1,d1,n2,d2,-1)  % -1 negativă, +1 pozitivă</pre>
+<p>Exemplul din 4.4: paralel (4s+10)/(s²+4s+3), apoi serie cu 2/(s²+2s), apoi reacție unitară, rezultă <b>(8s+20)/(s⁴+6s³+11s²+14s+20)</b>.</p>`,
+'5':`<h3>Impuls și treaptă</h3><div class="scroll"><table><tr><th>Intrare</th><th>U(s)</th><th>Răspuns</th></tr>
+<tr><td>Impuls δ(t)</td><td>1</td><td>g(t) = L⁻¹{G(s)} (funcție pondere)</td></tr>
+<tr><td>Treaptă u(t)</td><td>1/s</td><td>h(t) = L⁻¹{G(s)/s} (răspuns indicial)</td></tr></table></div>
+<p>g = dh/dt, iar h = ∫g. Valoarea finală a răspunsului indicial (sistem stabil) este <b>h(∞) = G(0)</b>.</p>
+<h3>Ordinul I: G = k/(Ts+1)</h3><ul><li>Pol: −1/T. k = amplificare, T = constantă de timp</li><li>g(t) = (k/T)e^(−t/T)</li><li>h(t) = k(1 − e^(−t/T))</li><li>La t = T: 63%; la 3T: 95%; la 4T: 98%</li><li>La sinus: |G(jω)| = k/√(1+ω²T²), care scade cu ω (trece-jos)</li></ul>
+<h3>Ordinul II: G = kωₙ²/(s² + 2ζωₙs + ωₙ²)</h3>
+<div class="scroll"><table><tr><th>ζ</th><th>Poli</th><th>Răspuns</th></tr>
+<tr><td>ζ < 0</td><td>în dreapta</td><td>instabil</td></tr>
+<tr><td>ζ = 0</td><td>±jωₙ</td><td>oscilant neamortizat</td></tr>
+<tr><td>0 < ζ < 1</td><td>−ζωₙ ± jωₙ√(1−ζ²)</td><td>oscilant amortizat</td></tr>
+<tr><td>ζ = 1</td><td>dublu, −ωₙ</td><td>aperiodic critic</td></tr>
+<tr><td>ζ > 1</td><td>reali, distincți</td><td>aperiodic (2 elemente de ordinul I)</td></tr></table></div>
+<ul><li>Pulsația amortizată: ωd = ωₙ√(1−ζ²)</li><li>Suprareglarea: σ = e^(−πζ/√(1−ζ²)); ζ = 0,5 dă ≈ 16%, ζ = 0,707 dă ≈ 4,3%</li>
+<li>Cu cât ζ e mai mic, cu atât vârful e mai mare și oscilațiile durează mai mult. Valoarea finală nu se schimbă.</li>
+<li>Rezonanță la ω ≈ ωₙ: |G| = k/(2ζ) (pentru ζ = 0,1, de 5 ori intrarea)</li>
+<li>h(t) = k[1 − e^(−ζωₙt)/√(1−ζ²) · sin(ωₙ√(1−ζ²)t + φ)], cu tg φ = √(1−ζ²)/ζ</li></ul>
+<h3>RLC serie (ieșire pe C)</h3><p>G = 1/(LCs² + RCs + 1); ωₙ = 1/√(LC); ζ = (R/2)√(C/L)</p>
+<h3>Exemplele și problemele din laborator</h3><ul>
+<li>y″ + 4y = u′ + 6u: g = cos 2t + 3 sin 2t (neamortizat)</li>
+<li>y″ + 6y′ + 8y = u′ + 4u: G = 1/(s+2), g = e^(−2t), h = ½(1 − e^(−2t)), h(∞) = 0,5</li>
+<li>x″ + 2x′ − 3x = u: poli 1 și −3, deci <b>instabil</b>; g = ¼(e^t − e^(−3t)); h = −1/3 + ¼e^t + (1/12)e^(−3t)</li></ul>
+<h3>MATLAB</h3><pre>G = tf([1 6],[1 0 4])   % (s+6)/(s^2+4)
+impulseplot(G); grid on
+stepplot(G)              % sau step(G)
+hold                     % mai multe curbe pe aceeași figură</pre>
+<div class="warn">În Exemplul 3 al doilea rezultat e numit tot „răspuns la impuls”, dar h(t) = ½(1 − e^(−2t)) este răspunsul <b>indicial</b>.</div>`,
+'6':`<h3>Definiția</h3><p>Stabil IMEM (intrare mărginită, ieșire mărginită) ⇔ toți <b>polii</b> au Re < 0 ⇔ numitorul P(s) e hurwitzian. Zerourile nu contează.</p>
+<h3>Verificări rapide (în ordinea asta)</h3><ol>
+<li><b>Lipsește un coeficient sau e ≤ 0?</b> Atunci e instabil, fără alte calcule.</li>
+<li><b>Grad 1 sau 2:</b> coeficienții pozitivi sunt suficienți.</li>
+<li><b>Grad 3</b>, s³ + a₁s² + a₂s + a₃: e stabil ⇔ toți > 0 și <b>a₁·a₂ > a₃</b> (mijlocul mai mare decât capetele).</li>
+<li><b>Grad 4</b>, s⁴ + α₁s³ + α₂s² + α₃s + α₄: H₂ = α₁α₂ − α₃ > 0 și <b>H₃ = α₁α₂α₃ − α₃² − α₁²α₄ > 0</b>.</li>
+<li><b>Grad ≥ 5:</b> folosești Routh.</li></ol>
+<h3>Hurwitz</h3><p>Pe diagonală pui α₁, α₂, …, αₙ. Pe coloana 1: α₁, α₃, α₅, … Rândurile se completează cu indici crescători spre stânga, iar unde nu există coeficient pui 0.</p>
+<pre>H = | α₁  1   0   0  |
+    | α₃  α₂  α₁  1  |
+    | α₅  α₄  α₃  α₂ |
+    | 0   0   α₅  α₄ |</pre>
+<p>det H₁ = α₁; det H₂ = α₁α₂ − α₃; … ; det Hₙ = αₙ·det Hₙ₋₁. Toți trebuie să fie > 0.</p>
+<h3>Routh</h3><p>Linia 1: 1, α₂, α₄, … Linia 2: α₁, α₃, α₅, … Fiecare element nou se calculează din cele două linii de deasupra, (a b c) și (d e f):</p>
+<pre>element nou = (d·b − a·e) / d</pre>
+<p>Stabil ⇔ toată <b>prima coloană</b> e > 0. Numărul de schimbări de semn = numărul polilor din dreapta.</p>
+<h3>Domenii de stabilitate (parametri)</h3><ol><li>Fiecare coeficient > 0.</li><li>Condițiile Hurwitz pentru gradul respectiv.</li><li>Intersectezi intervalele.</li></ol><p>Frontiera domeniului e la αₙ = 0 sau det Hₙ₋₁ = 0.</p>
+<div class="scroll"><table><tr><th>Problemă</th><th>Rezultat</th></tr>
+<tr><td>Ex. s³+3s²+(a+1)s+4</td><td>a > 1/3</td></tr><tr><td>Ex. s³+3s²+3s+m+1</td><td>−1 < m < 8</td></tr>
+<tr><td>2a) s⁴+s³+(k+2)s²+2ks+1</td><td>1−√2/2 < k < 1+√2/2</td></tr><tr><td>2b) s⁴+s³+3s²+2s+b</td><td>0 < b < 2</td></tr>
+<tr><td>2c) s³+2s²+(2k+4)s−2k+3</td><td>−5/6 < k < 3/2</td></tr><tr><td>2d) s³+3s²+(2−m)s+m</td><td>0 < m < 3/2</td></tr>
+<tr><td>2e) s³+s²+2s+3b</td><td>0 < b < 2/3</td></tr><tr><td>2f) s³+as²+3s+2a</td><td>a > 0</td></tr>
+<tr><td>2g) buclă închisă: s³+3s²+5s+6+3k</td><td>−2 < k < 3</td></tr></table></div>
+<h3>Problema 1: verdictele</h3><ul><li>a) stabil (2·3 > 1)</li><li>b) instabil (Routh: −10)</li><li>c) instabil (Routh: −1/3)</li><li>d) instabil (H₃ = −1)</li><li>e) instabil (H₃ = −10)</li><li>f) instabil (Routh: −1,5)</li></ul>
+<div class="warn">În exemplul Routh din laborator, linia a doua e tipărită „1 2 2”; corect e <b>1 2 1</b>. Refăcută corect, prima coloană e 1, 1, 1, 1, 0, deci sistemul tot nu e stabil, dar din cauza unui zero, nu a lui −1.</div>`,
+'strat':`<h3>La test (20 de grile pe Moodle)</h3><ul>
+<li><b>Citește ce se cere:</b> „un singur răspuns” are butoane rotunde, „răspuns multiplu” are pătrățele. La multiplu poate fi corectă și <b>o singură</b> variantă.</li>
+<li><b>La răspuns multiplu nu bifa la noroc.</b> De obicei fiecare variantă greșită scade din punctajul întrebării. Bifează doar ce știi sigur.</li>
+<li><b>Elimină întâi variantele absurde:</b> semn greșit în exponent, lipsă factorial, sin/cos inversate.</li>
+<li><b>Nu sta mult pe o grilă de calcul:</b> marcheaz-o și revino la ea.</li></ul>
+<h3>Trucuri care rezolvă repede grile</h3><ul>
+<li><b>Stabilitate:</b> orice coeficient negativ sau lipsă în numitor înseamnă instabil. La grad 3: a₁a₂ > a₃.</li>
+<li><b>Valoarea finală</b> a răspunsului indicial = G(0) (pui s = 0 în G).</li>
+<li><b>Reacție negativă unitară:</b> numitor nou = numitor + numărător.</li>
+<li><b>Semnul reacției</b> e opus semnului din numitor.</li>
+<li><b>Verifică inversa</b> punând t = 0 și comparând cu lim s→∞ sF(s).</li>
+<li><b>Ordinul II:</b> citești ωₙ din termenul liber (ωₙ²), apoi ζ din coeficientul lui s (2ζωₙ).</li>
+<li><b>Mutări în schema bloc:</b> sumatorul mutat în sensul semnalului ia G, ramificația ia 1/G.</li></ul>
+<h3>Ce se cere aproape sigur</h3><ul><li>Tabelul Laplace și teoremele (derivare, întârziere, valoare finală)</li><li>Serie, paralel, reacție, cele 4 reguli de mutare</li><li>Răspunsul T₁/T₂, cazurile lui ζ, RLC</li><li>Hurwitz, Routh și domeniile de stabilitate</li><li>Funcțiile MATLAB: laplace, ilaplace, residue, series, parallel, feedback, tf, step, impulse</li></ul>`,
+'erate':`<h3>Greșeli de tipar în laboratoare</h3><p class="mut">Dacă o întrebare de la test e copiată din laborator, s-ar putea să apară forma greșită. Recunoaște-o după restul expresiei.</p><ul>
+<li><b>T3, tabel rândul 22:</b> scrie 1 − e^(αt) → α/(s(s+α)). Corect: 1 − e^(−αt).</li>
+<li><b>T3, tabel rândul 43:</b> cosh αt → s/(s²+α²). Corect: s/(s²−α²).</li>
+<li><b>T3, proprietatea 4:</b> e^(αt)f(t) → F(s+α). Corect: e^(αt)f(t) → F(s−α) (cum scrie și în tabel, rândul 9).</li>
+<li><b>T3, Exemplul 1:</b> L{4y′} cu y(0) = 1 dă 4sY − 4, nu 4sY − 1. Rezultatul corect este y(t) = 2/3 + ½e^(−t) − (1/6)e^(−3t).</li>
+<li><b>T3, residue:</b> F(s) are termenul liber 3, dar în cod apare num = [2 12 17 6]. Rezultatul afișat corespunde lui 6.</li>
+<li><b>T4, motorul:</b> (L+J)s² trebuie citit LJs².</li>
+<li><b>T5, Exemplul 3:</b> h(t) = ½(1 − e^(−2t)) e răspunsul indicial, nu cel la impuls.</li>
+<li><b>T6, exemplul Routh:</b> linia 2 e 1 2 1, nu 1 2 2.</li>
+<li><b>T6, exemplul cu m:</b> lipsesc semnele minus: det H₂ = 9 − (m+1) = 8 − m.</li></ul>`
+};
+let FT='3',RA=0;
+function vFise(){const tabs=[['3','T3 Laplace'],['4','T4 Scheme bloc'],['5','T5 Răspuns'],['6','T6 Stabilitate'],['strat','Strategie'],['erate','Erori în laborator']];
+ return `<h2>Fișe de recapitulare</h2><div class="tabs">${tabs.map(([k,l])=>`<button class="chip${FT===k?' on':''}" data-act="ft" data-v="${k}">${l}</button>`).join('')}</div>
+ <div class="panel fisa">${F[FT]}</div>${/^[3-6]$/.test(FT)?`<button class="btn pri" data-act="fpr" style="width:100%">Exersează Tema ${FT} acum</button>`:''}`}
+
+function render(){
+ const h=(location.hash||'#acasa').slice(1);view=['acasa','fise','exersare','test','greseli'].includes(h)?h:'acasa';
+ document.querySelectorAll('nav.bot a').forEach(a=>a.classList.toggle('on',a.dataset.v===view));
+ app.innerHTML=view==='fise'?vFise():view==='exersare'?vPractice():view==='test'?vTest():view==='greseli'?vWrong():vHome();
+ tick();
+}
+function tick(){const el=document.getElementById('tm');if(!el||!T||T.fin)return;const s=Math.round((Date.now()-T.start)/1000),left=1800-s,a=Math.abs(left);el.textContent=(left<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0');el.classList.toggle('late',left<0);el.title=left<0?'Ai depășit 30 de minute':'Timp rămas'}
+timerId=setInterval(tick,1000);
+const top=()=>window.scrollTo({top:0,behavior:'instant'});
+
+app.addEventListener('click',ev=>{
+ const b=ev.target.closest('[data-act]');if(!b||b.disabled)return;const a=b.dataset.act,i=+b.dataset.i;
+ if(a==='pick'){
+  if(view==='exersare'&&P&&!P.rev){const q=P.list[P.i].q;if(multi(q)){P.sel.has(i)?P.sel.delete(i):P.sel.add(i)}else P.sel=new Set([i])}
+  else if(view==='test'&&T&&!T.fin){const q=T.items[T.cur].q,s=T.ans[T.cur];if(multi(q)){s.has(i)?s.delete(i):s.add(i)}else T.ans[T.cur]=new Set([i])}
+  render();return}
+ if(a==='pf'){Pf[b.dataset.k]=b.dataset.v;render()}
+ else if(a==='pstart'){startPractice(pool());render();top()}
+ else if(a==='pcheck'||a==='pskip'){const q=P.list[P.i].q;if(a==='pskip')P.sel=new Set;const f=score(q,P.sel);P.rev=true;P.sum+=f;if(f===1)P.ok++;record(q,f===1);render()}
+ else if(a==='pnext'){P.i++;P.sel=new Set;P.rev=false;render();top()}
+ else if(a==='pquit'||a==='pagain'){P=null;render()}
+ else if(a==='tstart'||a==='tnew'){startTest();render();top()}
+ else if(a==='tgo'){T.cur=i;T.ask=false;render()}
+ else if(a==='tprev'){T.cur--;render()}
+ else if(a==='tnext'){T.cur++;render()}
+ else if(a==='tend'){T.ask=true;render();document.querySelector('.confirm')?.scrollIntoView({block:'center'})}
+ else if(a==='tcancel'){T.ask=false;render()}
+ else if(a==='tsubmit'){submitTest();render();top()}
+ else if(a==='tjump'){document.getElementById('rv'+i)?.setAttribute('open','');document.getElementById('rv'+i)?.scrollIntoView({block:'start'})}
+ else if(a==='tredo'){const qs=T.items.filter((it,k)=>score(it.q,T.ans[k])<1).map(it=>it.q);startPractice(qs);location.hash='#exersare';render();top()}
+ else if(a==='wstart'){startPractice(S.wr.map(id=>byId[id]).filter(Boolean));location.hash='#exersare';render();top()}
+ else if(a==='ft'){FT=b.dataset.v;render()}
+ else if(a==='fpr'){Pf={t:FT,k:'all'};startPractice(pool());location.hash='#exersare';render();top()}
+ else if(a==='reset1'){RA=1;render()}
+ else if(a==='reset0'){RA=0;render()}
+ else if(a==='reset2'){S={st:{},wr:[],tests:[]};save();P=null;T=null;render()}
+});
+window.addEventListener('hashchange',()=>{render();top()});
+render();
+}
+</script>
+</body>
+</html>
